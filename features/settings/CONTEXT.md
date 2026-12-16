@@ -1,7 +1,7 @@
 ---
 title: Settings
 description: Choose weight unit, height unit, language (English/Arabic) and theme, and see the app version; choices are kept after a restart
-status: verify
+status: done
 ---
 # Settings - feature record
 
