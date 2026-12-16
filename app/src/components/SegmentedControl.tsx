@@ -39,6 +39,10 @@ export function SegmentedControl<T extends string>({
             style={[styles.segment, isSelected && { backgroundColor: colors.primary }]}>
             <AppText
               variant="body"
+              // A label too long for its segment (e.g. "قدم/إنش") shrinks a little, down to 80%.
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
               style={[styles.label, { color: isSelected ? colors.onPrimary : colors.text }]}>
               {option.label}
             </AppText>

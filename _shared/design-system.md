@@ -46,7 +46,7 @@ System font (Roboto on Android, SF Pro on iOS).
 - **List row**: title, subtitle, chevron.
 - **Stat tile**: label, big number, unit, change since last time.
 - **Line chart**: primary line on surface card; one series per chart.
-- **Segmented control**: two or more options side by side in one rounded container (radius 12, `surface-raised` background, 48 high); the selected option is filled with `primary`, its text in `on-primary`. Mirrors in right to left. (Added with `settings`.)
+- **Segmented control**: two or more options side by side in one rounded container (radius 12, `surface-raised` background, 48 high); the selected option is filled with `primary`, its text in `on-primary`. Mirrors in right to left. A label too long for its segment stays on one line and shrinks to fit, down to 80% of its size. (Added with `settings`.)
 - **Bottom tab bar**: Workout, History, Progress, Body, Settings.
 - **Bottom sheet**: for pickers (exercise picker, date picker).
 - **Empty state**: short message plus one action button.
