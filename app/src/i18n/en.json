@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "GymR"
+  },
+  "tabs": {
+    "workout": "Workout",
+    "history": "History",
+    "progress": "Progress",
+    "body": "Body",
+    "settings": "Settings"
+  },
+  "comingSoon": {
+    "title": "Coming soon",
+    "workout": "Workout logging is on its way.",
+    "history": "Your workout history will appear here.",
+    "progress": "Progress charts are on their way.",
+    "body": "Body metrics are on their way."
+  },
+  "settings": {
+    "title": "Settings",
+    "units": "Units",
+    "weight": "Weight",
+    "height": "Height",
+    "language": "Language",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "about": "About",
+    "version": "Version {{version}}"
+  },
+  "units": {
+    "kg": "kg",
+    "lb": "lb",
+    "cm": "cm",
+    "ft_in": "ft/in",
+    "ft": "ft",
+    "in": "in"
+  },
+  "languageNames": {
+    "en": "English",
+    "ar": "العربية"
+  },
+  "languageSheet": {
+    "title": "Switch to {{language}}?",
+    "body": "The app will restart to change the language. Your data stays as it is.",
+    "restart": "Restart now",
+    "cancel": "Cancel"
+  },
+  "errors": {
+    "loadSettings": "Couldn't load your settings",
+    "saveFailed": "Couldn't save. Try again."
+  },
+  "common": {
+    "tryAgain": "Try again"
+  }
+}

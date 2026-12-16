@@ -1,0 +1,50 @@
+---
+status: decided
+---
+# Tech stack - how GymR is built and run
+
+## Decision
+**React Native + Expo, in TypeScript.** One codebase for Android and iOS. It is developed on a Windows PC and tested on the owner's Android phone through the Expo Go app, with no Android Studio needed to start. Builds that can be installed (an APK for friends) come from EAS Build in the cloud. The owner can code but is new to React Native, so build notes explain React Native and Expo concepts the first time they appear.
+
+## Machines and devices
+- Development: Windows PC.
+- Test phone: Samsung Galaxy S23 Ultra, One UI 9, Android 17.
+- iOS: no Mac and no iPhone yet. iOS is tested later on a friend's iPhone with Expo Go. Installing on friends' iPhones without Expo Go needs an Apple Developer account, so that is deferred.
+
+## Prerequisites (install once)
+- Node.js LTS: https://nodejs.org
+- Git: https://git-scm.com
+- Expo Go from the Play Store on the test phone.
+- An Expo account, only when building an APK with EAS Build.
+
+## Commands
+- Init (first build only, from the workspace root): `npx create-expo-app@latest app`
+- Start the dev server (from `app/`): `npx expo start`, then scan the QR code with Expo Go
+- Run on Android over USB (from `app/`): `npx expo start --android`
+- Test (from `app/`): `npx jest`
+- Lint (from `app/`): `npx expo lint`
+- Type check (from `app/`): `npx tsc --noEmit`
+- Android APK for friends (from `app/`): `npx eas-cli build -p android --profile preview`
+
+03_build's check is: test, lint and type check all pass.
+
+## Libraries
+- Navigation: Expo Router (file-based routes in `app/src/app/`), with its JavaScript bottom tabs.
+- Icons: `@expo/vector-icons` (Material Community Icons).
+- App restart (language change): `expo-updates` `reloadAsync`.
+- Local storage: `expo-sqlite`, one database on the phone, schema in `_shared/data-model.md`.
+- Small app state (settings, theme): React context (`src/settings/SettingsProvider.tsx`).
+- Charts: `react-native-gifted-charts`.
+- Languages: `i18next` with `react-i18next`; React Native's `I18nManager` for right-to-left layout.
+- Export and import: `expo-file-system`, `expo-sharing`, `expo-document-picker`.
+- Tests: `jest-expo` with React Native Testing Library.
+
+## Conventions
+- Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router), `src/components/`, `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).
+- Expo SDK 58 (React Native 0.88), created with `create-expo-app` on 2026-12-16.
+- Screens read colors from `useSettings().colors`, never hard-coded hex values.
+- All data access goes through `src/db/`; screens never write SQL.
+- Weights and lengths are stored exactly as typed, with their unit (value + unit), never rounded. Display rules come from the `settings` spec.
+- Every word on screen comes from the translation files in `src/i18n/` (English and Arabic); layouts must work right to left.
+- Naming: components `PascalCase.tsx`, everything else `camelCase.ts`.
+- Git: one commit per feature, message starts with the feature slug.

@@ -1,0 +1,65 @@
+// Every word on screen comes from the translation files, in both languages.
+import * as fs from 'fs';
+import * as path from 'path';
+
+import ar from '@/i18n/ar.json';
+import en from '@/i18n/en.json';
+
+type Tree = { [key: string]: string | Tree };
+
+function flatten(tree: Tree, prefix = ''): Record<string, string> {
+  return Object.entries(tree).reduce<Record<string, string>>((out, [k, v]) => {
+    const key = prefix ? `${prefix}.${k}` : k;
+    return typeof v === 'string' ? { ...out, [key]: v } : { ...out, ...flatten(v, key) };
+  }, {});
+}
+
+const enFlat = flatten(en);
+const arFlat = flatten(ar);
+
+describe('translations', () => {
+  it('English and Arabic have exactly the same keys', () => {
+    expect(Object.keys(arFlat).sort()).toEqual(Object.keys(enFlat).sort());
+  });
+
+  it('no translation is empty', () => {
+    for (const [key, value] of Object.entries({ ...enFlat, ...arFlat })) {
+      expect([key, value.trim().length > 0]).toEqual([key, true]);
+    }
+  });
+
+  it('Arabic keeps the same {{placeholders}} as English', () => {
+    const placeholders = (s: string) => (s.match(/{{\w+}}/g) ?? []).sort();
+    for (const key of Object.keys(enFlat)) {
+      expect([key, placeholders(arFlat[key])]).toEqual([key, placeholders(enFlat[key])]);
+    }
+  });
+
+  it('Arabic uses Western digits only (no ٠-٩)', () => {
+    for (const value of Object.values(arFlat)) {
+      expect(value).not.toMatch(/[٠-٩۰-۹]/);
+    }
+  });
+
+  it('language names are written in their own language in both files', () => {
+    expect(enFlat['languageNames.ar']).toBe('العربية');
+    expect(arFlat['languageNames.en']).toBe('English');
+  });
+});
+
+describe('no hard-coded text in screens', () => {
+  const roots = ['src/app', 'src/components'].map((p) => path.join(__dirname, '..', p));
+  const files = roots.flatMap((root) =>
+    fs
+      .readdirSync(root, { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => path.join(root, f)),
+  );
+
+  it.each(files)('%s has no literal words between JSX tags', (file) => {
+    const source = fs.readFileSync(file, 'utf8');
+    // Text like <AppText>Hello</AppText>: a word right after a closing ">" of a tag.
+    const literal = source.match(/<[A-Za-z][^<>]*>\s*([A-Za-z؀-ۿ][^<>{}]*)</);
+    expect(literal?.[1] ?? null).toBeNull();
+  });
+});
