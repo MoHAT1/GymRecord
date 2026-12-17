@@ -83,7 +83,7 @@ function AppTabs() {
           sceneStyle: { backgroundColor: colors.background },
         }}>
         <Tabs.Screen
-          name="index"
+          name="(workout)"
           options={{ title: t('tabs.workout'), tabBarIcon: tabIcon(TAB_ICONS.workout) }}
         />
         <Tabs.Screen

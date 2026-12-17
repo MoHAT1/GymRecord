@@ -48,5 +48,15 @@ System font (Roboto on Android, SF Pro on iOS).
 - **Line chart**: primary line on surface card; one series per chart.
 - **Segmented control**: two or more options side by side in one rounded container (radius 12, `surface-raised` background, 48 high); the selected option is filled with `primary`, its text in `on-primary`. Mirrors in right to left. A label too long for its segment stays on one line and shrinks to fit, down to 80% of its size. (Added with `settings`.)
 - **Bottom tab bar**: Workout, History, Progress, Body, Settings.
-- **Bottom sheet**: for pickers (exercise picker, date picker).
+- **Bottom sheet**: for pickers (exercise picker, date picker) and confirmations (danger button + secondary Cancel).
 - **Empty state**: short message plus one action button.
+- **Stack header**: back arrow (or ✕ on forms) at the start, screen title, an optional compact secondary button at the end. The back arrow flips in Arabic. (Added with `exercise-library`.)
+- **Search field**: `surface` input, 48 high, radius 12, search icon at the start, ✕ at the end once there is text. (Added with `exercise-library`.)
+- **Text input**: same container as the search field without the icon; label above in the Label style; error text under it in `danger`, with a `danger` outline. (Added with `exercise-library`.)
+- **Switch**: the platform switch, `primary` when on, in a row with a title and an optional muted explanation. (Added with `exercise-library`.)
+- **Badge**: small rounded label (radius 8, Label style). Primary outline for "Custom"; `text-muted` on `surface-raised` for the others. (Added with `exercise-library`.)
+- **Body figure**: the GymR body (front and back, drawn as vector shapes) with muscles highlighted: body `surface-raised`, lines `border`, main muscle `primary`, other muscles worked `primary` at 45%. Never mirrored in Arabic. (Added with `exercise-library`.)
+- **Muscle group tile**: figure above a name, 80 × 96, radius 12; selected = 2 px `primary` border, `surface-raised` background, `primary` label. (Added with `exercise-library`.)
+- **Photo viewer**: full-screen black, photo fitted, pinch to zoom, ✕ or Back closes. (Added with `exercise-library`.)
+- **List row** may have a leading 56 × 56 thumbnail and trailing badges. (Extended with `exercise-library`.)
+- **Button** also comes compact (48 high, as wide as its label, optional icon) for headers, and can look dimmed while still explaining on tap what's missing. (Extended with `exercise-library`.)

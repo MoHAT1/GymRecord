@@ -2,6 +2,8 @@
 // Migrations run in order; PRAGMA user_version records which ones have run.
 import * as SQLite from 'expo-sqlite';
 
+import { BUILTIN_EXERCISES } from './builtinExercises';
+
 const MIGRATIONS: string[] = [
   // 1: settings (feature: settings)
   `CREATE TABLE IF NOT EXISTS settings (
@@ -16,7 +18,42 @@ const MIGRATIONS: string[] = [
      key TEXT PRIMARY KEY NOT NULL,
      value TEXT NOT NULL
    );`,
+  // 2: exercise (feature: exercise-library). Built-in rows are added by syncBuiltins below.
+  `CREATE TABLE IF NOT EXISTS exercise (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     builtin_key TEXT UNIQUE,
+     name TEXT,
+     muscle_group TEXT NOT NULL,
+     is_compound INTEGER NOT NULL DEFAULT 0,
+     target TEXT,
+     logs_weight INTEGER NOT NULL DEFAULT 1,
+     photo_path TEXT,
+     is_custom INTEGER NOT NULL DEFAULT 0
+   );`,
 ];
+
+/**
+ * Adds any built-in exercise that's missing and keeps the built-in ones' group and type in step
+ * with BUILTIN_EXERCISES. Never touches custom exercises or photos.
+ */
+async function syncBuiltins(db: SQLite.SQLiteDatabase) {
+  await db.withTransactionAsync(async () => {
+    for (const ex of BUILTIN_EXERCISES) {
+      await db.runAsync(
+        `INSERT INTO exercise (builtin_key, muscle_group, is_compound, logs_weight, is_custom)
+         VALUES (?, ?, ?, ?, 0)
+         ON CONFLICT(builtin_key) DO UPDATE SET
+           muscle_group = excluded.muscle_group,
+           is_compound = excluded.is_compound,
+           logs_weight = excluded.logs_weight`,
+        ex.key,
+        ex.group,
+        ex.compound ? 1 : 0,
+        ex.logsWeight ? 1 : 0,
+      );
+    }
+  });
+}
 
 let dbPromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
@@ -30,6 +67,7 @@ async function open(): Promise<SQLite.SQLiteDatabase> {
       await db.execAsync(`PRAGMA user_version = ${i + 1}`);
     });
   }
+  await syncBuiltins(db);
   return db;
 }
 

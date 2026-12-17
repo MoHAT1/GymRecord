@@ -10,18 +10,24 @@ import { AppText } from './AppText';
 export function Screen({
   title,
   scroll = false,
+  headerAction,
   children,
 }: {
   title: string;
   scroll?: boolean;
+  /** Shown at the end of the title row (right in English, left in Arabic). */
+  headerAction?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { colors } = useSettings();
   const insets = useSafeAreaInsets();
   const header = (
-    <AppText variant="screenTitle" accessibilityRole="header" style={styles.title}>
-      {title}
-    </AppText>
+    <View style={styles.titleRow}>
+      <AppText variant="screenTitle" accessibilityRole="header" style={styles.title}>
+        {title}
+      </AppText>
+      {headerAction}
+    </View>
   );
   return (
     <View style={[styles.root, { backgroundColor: colors.background, paddingTop: insets.top }]}>
@@ -44,5 +50,13 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   fill: { flex: 1 },
   content: { padding: spacing.lg, gap: spacing.sm },
-  title: { marginTop: spacing.sm, marginBottom: spacing.md },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: spacing.sm,
+    marginBottom: spacing.md,
+    gap: spacing.md,
+  },
+  title: { flexShrink: 1 },
 });

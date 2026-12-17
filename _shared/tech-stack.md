@@ -37,10 +37,13 @@ status: decided
 - Charts: `react-native-gifted-charts`.
 - Languages: `i18next` with `react-i18next`; React Native's `I18nManager` for right-to-left layout.
 - Export and import: `expo-file-system`, `expo-sharing`, `expo-document-picker`.
+- Drawings (body figures): `react-native-svg`.
+- Photos: `expo-image-picker` (camera, gallery, square crop), `expo-image-manipulator` (shrink to 1600 px JPEG), `expo-file-system` (kept in the app's documents folder), `expo-image` (display).
+- Gestures (pinch to zoom): `react-native-gesture-handler` with `react-native-reanimated`.
 - Tests: `jest-expo` with React Native Testing Library.
 
 ## Conventions
-- Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router), `src/components/`, `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).
+- Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router; a tab with screens on top of it is a folder group with a Stack, e.g. `src/app/(workout)/`), `src/components/` (`figures/` for the body drawings), `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).
 - Expo SDK 58 (React Native 0.88), created with `create-expo-app` on 2026-12-16.
 - Screens read colors from `useSettings().colors`, never hard-coded hex values.
 - All data access goes through `src/db/`; screens never write SQL.

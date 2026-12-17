@@ -1,7 +1,7 @@
 ---
 title: Exercise library
 description: Browse built-in exercises by muscle group (with figures) or search, and add your own with a name, target and optional photo
-status: design
+status: verify
 ---
 # Exercise library - feature record
 

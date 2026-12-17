@@ -17,11 +17,11 @@ export const TAB_ICONS = {
   settings: 'cog',
 } as const;
 
-export function ComingSoon({ tab }: { tab: Tab }) {
+export function ComingSoon({ tab, headerAction }: { tab: Tab; headerAction?: React.ReactNode }) {
   const { t } = useTranslation();
   const { colors } = useSettings();
   return (
-    <Screen title={t(`tabs.${tab}`)}>
+    <Screen title={t(`tabs.${tab}`)} headerAction={headerAction}>
       <EmptyState
         icon={<MaterialCommunityIcons name={TAB_ICONS[tab]} size={56} color={colors.textMuted} />}
         title={t('comingSoon.title')}

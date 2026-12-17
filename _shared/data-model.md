@@ -13,12 +13,19 @@ Every weight and length is stored **exactly as typed, with its unit** (value + u
 |---|---|---|---|
 | settings | id (always 1), weight_unit (`kg`/`lb`, default `kg`), height_unit (`cm`/`ft_in`, default `cm`), language (`en`/`ar`, default `en`), theme (`dark`/`light`, default `dark`) | `settings` | built (migration 1) |
 | app_state | key, value | `settings` (internal flags, not user data, e.g. open Settings after a language restart) | built (migration 1) |
-| exercise | id, name, muscle_group, equipment, is_custom | `workout-logging` (built-in list plus the user's own) | planned |
-| workout | id, started_at, ended_at, notes | `workout-logging` | planned |
-| workout_set | id, workout_id, exercise_id, position, weight_value, weight_unit, reps, is_warmup, completed_at | `workout-logging` | planned |
+| exercise | id, builtin_key (unique; built-in only), name (custom only, as typed), muscle_group (one of 12, below), is_compound, target (custom only, optional), logs_weight (false = reps only), photo_path (optional, relative to the app's documents folder), is_custom | `exercise-library` | built (migration 2) |
+| routine | id, title, created_at, updated_at | `routines` | planned |
+| routine_exercise | id, routine_id, exercise_id, position, superset_group (empty = single; shared value = one superset) | `routines` | planned |
+| workout | id, routine_id (cleared if the routine is deleted), title (copied from the routine), started_at, ended_at (empty while in progress) | `workout-logging` | planned |
+| workout_exercise | id, workout_id, exercise_id, position, superset_group (copied from the routine at start; can change during the workout) | `workout-logging` | planned |
+| workout_set | id, workout_exercise_id, position, weight_value (empty for reps-only), weight_unit, reps, completed_at | `workout-logging` | planned |
 | body_metric | id, measured_at, type, value, unit | `body-metrics` | planned |
 
 body_metric `type` is one of: `weight` (unit `kg`/`lb`), `height` (unit `cm`/`ft_in`), `body_fat` (unit `%`), `lean_muscle_mass` (unit `kg`/`lb`). Height usually changes rarely; the latest value is used.
+
+exercise `muscle_group` is one of: `glutes`, `quads`, `hamstrings`, `calves`, `lats`, `upper_back`, `lower_back`, `triceps`, `biceps`, `chest`, `shoulders`, `core`. Built-in exercises are listed in `app/src/db/builtinExercises.ts` and added (or kept in step) on every launch by `syncBuiltins`; their names and targets are in the translation files, and the other muscles they work (for the figure only) are in that list, not stored. Built-in rows can't be edited apart from `photo_path`.
+
+Exercise photos are JPEG files in `photos/` under the app's documents folder (square, at most 1600 × 1600), not database rows: `data-export` must include them.
 
 Computed, not stored:
 - Personal records and best sets: from workout_set.
@@ -26,4 +33,4 @@ Computed, not stored:
 
 Export (`data-export`) writes every table to one JSON file with a format version, so an export can be imported back.
 
-Later features will add: routine and routine_exercise (`routines`), `default_rest_seconds` in settings (`rest-timer`).
+Rest timers were dropped by the owner (2026-12-17), so settings gets no rest default. Warm-up sets and workout notes are not stored for now.
