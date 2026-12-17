@@ -39,7 +39,9 @@ status: decided
 - Export and import: `expo-file-system`, `expo-sharing`, `expo-document-picker`.
 - Drawings (body figures): `react-native-svg`.
 - Photos: `expo-image-picker` (camera, gallery, square crop), `expo-image-manipulator` (shrink to 1600 px JPEG), `expo-file-system` (kept in the app's documents folder), `expo-image` (display).
-- Gestures (pinch to zoom): `react-native-gesture-handler` with `react-native-reanimated`.
+- Gestures (pinch to zoom): `react-native-gesture-handler` with `react-native-reanimated`. The app's root is wrapped in `GestureHandlerRootView`.
+- Drag to reorder: `react-native-reorderable-list` (a FlatList built on Gesture Handler and Reanimated; pure JavaScript, so it runs in Expo Go).
+- Plural text ("3 exercises"): i18next plural keys (`_one`/`_other` in English, `_zero`/`_one`/`_two`/`_few`/`_many`/`_other` in Arabic). `src/i18n/pluralRules.ts` stands in if the phone has no `Intl.PluralRules`.
 - Tests: `jest-expo` with React Native Testing Library.
 
 ## Conventions

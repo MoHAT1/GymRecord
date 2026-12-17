@@ -10,7 +10,7 @@ export type Load<T> =
   | { status: 'error' }
   | { status: 'ready'; data: T };
 
-function useFocusLoad<T>(load: () => Promise<T>) {
+export function useFocusLoad<T>(load: () => Promise<T>) {
   const [state, setState] = useState<Load<T>>({ status: 'loading' });
 
   /** Loads; the data on screen stays until the new data arrives. Returns a cancel function. */

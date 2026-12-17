@@ -6,6 +6,9 @@ import type { Language } from '@/settings/settings';
 
 import ar from './ar.json';
 import en from './en.json';
+import { ensurePluralRules } from './pluralRules';
+
+ensurePluralRules();
 
 export const resources = {
   en: { translation: en },

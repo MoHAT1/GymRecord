@@ -6,7 +6,8 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, type ColorValue } from 'react-native';
+import { StyleSheet, View, type ColorValue } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { TAB_ICONS } from '@/components/ComingSoon';
@@ -17,14 +18,19 @@ import { OPEN_SETTINGS_FLAG, SettingsProvider, useSettings } from '@/settings/Se
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  // Gestures (dragging routine exercises) need this at the root of the app.
   return (
-    <SafeAreaProvider>
-      <SettingsProvider renderError={(retry) => <LoadError retry={retry} />}>
-        <AppTabs />
-      </SettingsProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={styles.root}>
+      <SafeAreaProvider>
+        <SettingsProvider renderError={(retry) => <LoadError retry={retry} />}>
+          <AppTabs />
+        </SettingsProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({ root: { flex: 1 } });
 
 /** Shown when the settings can't be read (it runs with the default settings). */
 function LoadError({ retry }: { retry: () => void }) {

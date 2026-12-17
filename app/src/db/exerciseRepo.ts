@@ -86,13 +86,30 @@ export async function updateCustomExercise(id: number, data: CustomExerciseData)
 /**
  * Deletes a custom exercise; built-in ones can't be deleted (owner's decision). Returns false
  * when nothing was deleted. The caller deletes its photo file once this succeeds.
- * Nothing refers to exercises yet: `routines` and `workout-logging` must decide what deleting
- * one that is in a routine or a past workout does (see _shared/data-model.md).
+ * It is also taken out of every routine; a superset left with one exercise stops being one
+ * (routines design). `workout-logging` must decide what happens to past workouts.
  */
 export async function deleteCustomExercise(id: number): Promise<boolean> {
   const db = await getDb();
-  const result = await db.runAsync('DELETE FROM exercise WHERE id = ? AND is_custom = 1', id);
-  return result.changes > 0;
+  let deleted = false;
+  await db.withExclusiveTransactionAsync(async (tx) => {
+    const custom = await tx.getFirstAsync<{ id: number }>(
+      'SELECT id FROM exercise WHERE id = ? AND is_custom = 1',
+      id,
+    );
+    if (!custom) return;
+    await tx.runAsync('DELETE FROM routine_exercise WHERE exercise_id = ?', id);
+    await tx.runAsync(
+      `UPDATE routine_exercise SET superset_group = NULL
+       WHERE superset_group IS NOT NULL
+         AND (SELECT COUNT(*) FROM routine_exercise AS other
+              WHERE other.routine_id = routine_exercise.routine_id
+                AND other.superset_group = routine_exercise.superset_group) < 2`,
+    );
+    await tx.runAsync('DELETE FROM exercise WHERE id = ? AND is_custom = 1', id);
+    deleted = true;
+  });
+  return deleted;
 }
 
 /** Any exercise, built-in or custom, can have its own photo. null brings the figure back. */

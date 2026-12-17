@@ -24,6 +24,8 @@ In GymR every workout starts from a routine: a titled plan such as "Push day" or
     - Add superset asks you to select two or more exercises. They are added as one superset block, shown grouped and labelled "Superset".
     - A superset can be ungrouped back into separate exercises.
     - It moves as one block when reordering.
+    - It can be edited in place: exercises can be added to it, taken out of it, or removed. When it drops below 2 exercises it is cancelled, and the exercise left becomes a regular exercise.
+  - **Removing** an exercise from the routine asks for confirmation first.
   - **Edit:** opening a routine lets you change everything above.
   - **Delete:** asks for confirmation. Workouts already done with the routine keep their own copy of its title and exercises (see `workout-logging`).
   - Everything works offline and is kept after the app closes. Full Arabic and right-to-left support.
@@ -64,6 +66,10 @@ Automated in 03_build (not a phone check):
 ## Decided (owner, 2026-12-17)
 - Routines don't store target sets or reps. They're logged during the workout.
 - Supersets can be made both in the routine editor (this feature) and during a workout (`workout-logging`).
+- Added in 02_design (owner, 2026-12-17):
+  - Supersets are edited in place (add, take out, remove) without ungrouping them first. Below 2 exercises a superset is cancelled automatically.
+  - Removing an exercise asks for confirmation.
+  - Deleting a custom exercise takes it out of every routine that has it, after a warning.
 
 ## Open questions
 None. Spec approved by the owner on 2026-12-17.

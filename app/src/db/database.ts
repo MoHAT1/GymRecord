@@ -30,6 +30,24 @@ const MIGRATIONS: string[] = [
      photo_path TEXT,
      is_custom INTEGER NOT NULL DEFAULT 0
    );`,
+  // 3: routine, routine_exercise (feature: routines)
+  `CREATE TABLE IF NOT EXISTS routine (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     title TEXT NOT NULL,
+     created_at TEXT NOT NULL,
+     updated_at TEXT NOT NULL
+   );
+   CREATE TABLE IF NOT EXISTS routine_exercise (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     routine_id INTEGER NOT NULL REFERENCES routine(id),
+     exercise_id INTEGER NOT NULL REFERENCES exercise(id),
+     position INTEGER NOT NULL,
+     superset_group INTEGER
+   );
+   CREATE INDEX IF NOT EXISTS routine_exercise_by_routine
+     ON routine_exercise (routine_id, position);
+   CREATE INDEX IF NOT EXISTS routine_exercise_by_exercise
+     ON routine_exercise (exercise_id);`,
 ];
 
 /**

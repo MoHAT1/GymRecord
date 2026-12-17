@@ -43,10 +43,16 @@ type PhotoChange = { kind: 'keep' } | { kind: 'new'; uri: string } | { kind: 're
 export function ExerciseForm({
   existing,
   initialName = '',
+  onCreated,
 }: {
   /** The custom exercise being edited; absent for a new one. */
   existing?: Exercise;
   initialName?: string;
+  /**
+   * Opened from the Exercise picker: a new exercise is handed back here and the form goes back
+   * to the picker, instead of opening the exercise's detail.
+   */
+  onCreated?: (id: number) => void;
 }) {
   const { t } = useTranslation();
   const { colors } = useSettings();
@@ -92,8 +98,11 @@ export function ExerciseForm({
   useEffect(() => {
     if (!done) return;
     if (existing) router.back();
-    else router.replace(`/exercises/${done.id}`);
-  }, [done, existing, router]);
+    else if (onCreated) {
+      onCreated(done.id);
+      router.back();
+    } else router.replace(`/exercises/${done.id}`);
+  }, [done, existing, onCreated, router]);
 
   // Discard works the same way: leaving straight from the sheet would hit the guard again
   // (it is still on until the next render) and ask a second time.

@@ -1,12 +1,14 @@
 // Search, the muscle-group filter row and the grouped exercise list. Used by the Exercises screen
-// (browse); routines and workouts will reuse it as their exercise picker.
-// Design: features/exercise-library/02_design.md, "Exercises".
+// (browse) and by the Exercise picker (pick: rows toggle a numbered selection instead of opening).
+// Design: features/exercise-library/02_design.md, "Exercises";
+// features/routines/02_design.md, "Exercise picker".
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
 import { FlatList, I18nManager, Pressable, SectionList, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { buildSections, exerciseName, exerciseTarget, type Exercise } from '@/lib/exercises';
+import type { PickStatus } from '@/lib/pickSession';
 import { FILTERS, type MuscleFilter } from '@/lib/muscles';
 import { useSettings } from '@/settings/SettingsProvider';
 import { spacing } from '@/theme/tokens';
@@ -18,15 +20,27 @@ import { ExerciseImage } from './ExerciseImage';
 import { MuscleGroupTile } from './MuscleGroupTile';
 import { SearchField } from './SearchField';
 
+export type PickProps = {
+  /** Picked exercise ids, in picking order. */
+  picked: number[];
+  statusOf: (exerciseId: number) => PickStatus;
+};
+
 export function ExerciseBrowser({
   exercises,
   onPressExercise,
   onCreate,
+  pick,
+  listFooter,
 }: {
   exercises: Exercise[];
   onPressExercise: (exercise: Exercise) => void;
   /** "Create "xyz"" when a search finds nothing. */
   onCreate: (name: string) => void;
+  /** Pick mode: rows show a selection circle and toggle instead of opening. */
+  pick?: PickProps;
+  /** Shown after the last group (the picker's New exercise button). */
+  listFooter?: React.ReactNode;
 }) {
   const { t, i18n } = useTranslation();
   const { colors } = useSettings();
@@ -65,6 +79,9 @@ export function ExerciseBrowser({
       sections={sections.map((s) => ({ ...s, title: s.key }))}
       keyExtractor={(ex) => String(ex.id)}
       ListHeaderComponent={header}
+      ListFooterComponent={
+        listFooter && sections.length > 0 ? <View style={styles.footer}>{listFooter}</View> : undefined
+      }
       stickySectionHeadersEnabled={false}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
@@ -92,13 +109,22 @@ export function ExerciseBrowser({
             : target;
         const first = index === 0;
         const last = index === section.data.length - 1;
+        const status = pick?.statusOf(item.id);
+        const pickNumber = pick ? pick.picked.indexOf(item.id) + 1 : 0;
+        const blocked = status === 'added';
         return (
           <Pressable
-            accessibilityRole="button"
+            accessibilityRole={pick ? 'checkbox' : 'button'}
+            accessibilityState={pick ? { checked: pickNumber > 0, disabled: blocked } : undefined}
+            disabled={blocked}
             onPress={() => onPressExercise(item)}
             style={({ pressed }) => [
               styles.row,
-              { backgroundColor: pressed ? colors.surfaceRaised : colors.surface },
+              {
+                backgroundColor:
+                  pressed || pickNumber > 0 ? colors.surfaceRaised : colors.surface,
+              },
+              blocked && styles.blocked,
               first && styles.firstRow,
               last && styles.lastRow,
               !last && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
@@ -118,13 +144,20 @@ export function ExerciseBrowser({
               {item.isCompound && filter !== 'compound' ? (
                 <Badge label={t('muscles.compound')} />
               ) : null}
+              {status === 'inRoutine' ? <Badge label={t('picker.inRoutine')} /> : null}
             </View>
-            <MaterialCommunityIcons
-              name="chevron-right"
-              size={22}
-              color={colors.textMuted}
-              style={styles.chevron}
-            />
+            {!pick ? (
+              <MaterialCommunityIcons
+                name="chevron-right"
+                size={22}
+                color={colors.textMuted}
+                style={styles.chevron}
+              />
+            ) : status === 'added' ? (
+              <Badge label={t('picker.added')} />
+            ) : (
+              <SelectionCircle number={pickNumber} />
+            )}
           </Pressable>
         );
       }}
@@ -132,7 +165,47 @@ export function ExerciseBrowser({
   );
 }
 
+/** Empty ring, or filled with the pick number (1, 2, 3…) once picked. */
+function SelectionCircle({ number }: { number: number }) {
+  const { t } = useTranslation();
+  const { colors } = useSettings();
+  const picked = number > 0;
+  return (
+    <View
+      accessibilityLabel={picked ? t('picker.pickNumber', { number }) : t('picker.notSelected')}
+      style={styles.circleArea}>
+      <View
+        style={[
+          styles.circle,
+          picked
+            ? { backgroundColor: colors.primary, borderColor: colors.primary }
+            : { borderColor: colors.border },
+        ]}>
+        {picked ? (
+          <AppText variant="label" style={[styles.circleNumber, { color: colors.onPrimary }]}>
+            {String(number)}
+          </AppText>
+        ) : null}
+      </View>
+    </View>
+  );
+}
+
+const CIRCLE = 28;
+
 const styles = StyleSheet.create({
+  circleArea: { width: 32, alignItems: 'center', justifyContent: 'center' },
+  circle: {
+    width: CIRCLE,
+    height: CIRCLE,
+    borderRadius: CIRCLE / 2,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  circleNumber: { fontWeight: '700' },
+  blocked: { opacity: 0.45 },
+  footer: { marginTop: spacing.lg },
   header: { gap: spacing.md, paddingBottom: spacing.sm },
   filters: { gap: spacing.sm },
   list: { paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },

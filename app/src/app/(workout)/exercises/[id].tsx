@@ -17,6 +17,7 @@ import { PhotoSourceSheet } from '@/components/PhotoSourceSheet';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { StackScreen } from '@/components/StackScreen';
 import { deleteCustomExercise, setExercisePhoto } from '@/db/exerciseRepo';
+import { countRoutinesUsing } from '@/db/routineRepo';
 import { useExercise } from '@/db/useExercises';
 import { exerciseName, exerciseTarget, type Exercise } from '@/lib/exercises';
 import { deletePhoto, photoUri, storePhoto } from '@/lib/photos';
@@ -77,6 +78,7 @@ function Detail({
   const [sourceOpen, setSourceOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [routinesUsing, setRoutinesUsing] = useState(0);
   const [viewing, setViewing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
@@ -92,6 +94,14 @@ function Detail({
     const timer = setTimeout(() => setDeleteFailed(false), 4000);
     return () => clearTimeout(timer);
   }, [deleteFailed]);
+
+  // The sheet says how many routines will lose the exercise (routines design).
+  const askDelete = () => {
+    countRoutinesUsing(exercise.id)
+      .then(setRoutinesUsing)
+      .catch(() => setRoutinesUsing(0))
+      .finally(() => setConfirmDelete(true));
+  };
 
   const onDelete = async () => {
     setConfirmDelete(false);
@@ -202,7 +212,7 @@ function Detail({
               kind="danger"
               icon="trash-can-outline"
               label={t('exerciseLibrary.delete')}
-              onPress={() => setConfirmDelete(true)}
+              onPress={askDelete}
             />
           </View>
         ) : null}
@@ -226,7 +236,11 @@ function Detail({
       <ConfirmSheet
         visible={confirmDelete}
         title={t('exerciseLibrary.deleteTitle', { name: exerciseName(exercise, t) })}
-        message={t('exerciseLibrary.deleteMessage')}
+        message={
+          routinesUsing > 0
+            ? `${t('exerciseLibrary.deleteMessage')} ${t('exerciseLibrary.deleteRoutines', { count: routinesUsing })}`
+            : t('exerciseLibrary.deleteMessage')
+        }
         confirmLabel={t('exerciseLibrary.deleteConfirm')}
         cancelLabel={t('common.cancel')}
         onConfirm={onDelete}
