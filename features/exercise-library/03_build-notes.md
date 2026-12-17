@@ -65,6 +65,16 @@ The Workout tab is now a **stack**: a folder group, `(workout)/`, with its own `
 - `_shared/design-system.md`: the 8 new components, and the extended List row and Button.
 - `_shared/tech-stack.md`: the new libraries, and the stack-in-a-tab folder convention.
 
+### Changes from the owner's phone test (2026-12-17)
+- **Bug fixed: Discard asked again.**
+  - Pressing Discard on the "Discard changes?" sheet showed the sheet again instead of leaving.
+  - Cause: the sheet left straight away, while the unsaved-changes guard was still on, so the guard caught the exit and asked again.
+  - Fix: `ExerciseForm` now switches the guard off first and leaves in an effect on the next render, the same way Save already did. Expo Router clears the guard in a layout effect, which runs before that effect.
+- **New: delete custom exercises** (owner's request; spec AC 7 and design updated).
+  - Exercise detail has a **Delete exercise** button for custom exercises only. It asks first, then deletes the exercise and its photo file and goes back to the list.
+  - `deleteCustomExercise` in `exerciseRepo.ts` only deletes rows with `is_custom = 1`, so a built-in exercise can't be deleted even by mistake.
+  - Nothing refers to exercises yet. `routines` and `workout-logging` must decide what deleting one in a routine or past workout does; noted in `_shared/data-model.md`.
+
 ## Tests added
 `__tests__/exercises.test.ts`, 43 tests:
 - **Built-in list:**
@@ -94,7 +104,7 @@ The Workout tab is now a **stack**: a folder group, `(workout)/`, with its own `
 - **Offline:** no file in `src/` uses the network.
 - **Existing:** `i18n.test.ts` now also covers the new keys (same keys in both languages, no Arabic-Indic digits) and the new screens (no hard-coded text).
 
-Checked on the phone, not automated: AC 6 (camera, gallery, crop, viewer) and the layout of every screen.
+Checked on the phone, not automated: AC 6 (camera, gallery, crop, viewer), the Discard and Delete flows (the project has no screen-level test setup yet), and the layout of every screen.
 
 ## Data model changes
 - **`exercise` table (migration 2):**

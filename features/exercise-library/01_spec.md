@@ -12,6 +12,7 @@ Routines and workouts are built from exercises. Finding the right exercise has t
 - As a lifter whose gym has a machine that isn't in the list, I want to add my own exercise with a name, a muscle group and a target, so that I can use it in routines.
 - As a lifter, I want to put a photo of my gym's machine on any exercise, so that I recognise it.
 - As a lifter who named a custom exercise badly, I want to edit it, so that it reads right.
+- As a lifter who added an exercise by mistake, I want to delete it, so that my list stays tidy.
 
 ## Scope
 - In:
@@ -21,7 +22,7 @@ Routines and workouts are built from exercises. Finding the right exercise has t
     - one main muscle group, which is where it is listed
     - a short target description, e.g. Incline bench press, upper chest; Romanian deadlift, hamstrings, glutes and lower back
     - Names and targets come in English and Arabic. The owner reviews the Arabic in 04_verify, as with Settings.
-  - **Built-in exercises stay as they are:** their name, group and target can't be edited. Only their photo can be changed.
+  - **Built-in exercises stay as they are:** their name, group and target can't be edited, and they can't be deleted. Only their photo can be changed.
   - **Bodyweight exercises come in two versions:**
     - The plain version (e.g. Pull-up, Dip, Push-up) logs reps only.
     - The weighted version (e.g. Weighted pull-up) logs added weight × reps.
@@ -45,6 +46,7 @@ Routines and workouts are built from exercises. Finding the right exercise has t
     - whether it is weight × reps or reps only
     - Custom exercises are marked as custom in the list.
     - You can edit everything about a custom exercise at any time.
+    - You can delete a custom exercise, after confirming. Its photo is deleted with it.
   - **Photos:**
     - A photo can go on any exercise, built-in or custom, from the camera or the gallery. It replaces the default figure.
     - Removing it brings the default figure back. You can also replace it.
@@ -55,7 +57,7 @@ Routines and workouts are built from exercises. Finding the right exercise has t
   - Using exercises in routines and workouts: `routines` and `workout-logging`.
   - Exercise history and records: `workout-history` and `progress-charts`.
   - Videos and how-to instructions.
-  - Deleting custom exercises: later, because deleting one that's already in routines and past workouts needs its own rules.
+  - What deleting a custom exercise does to routines and past workouts that use it: decided in `routines` and `workout-logging`. Nothing can use an exercise yet.
   - Cardio and timed exercises.
 
 ## Acceptance criteria
@@ -67,7 +69,7 @@ Each one testable on a phone in under a minute.
 4. Pull-up and Weighted pull-up are both listed under Lats. Pull-up is marked as reps only.
 5. Creating "Cable fly" under Chest with target "inner chest" lists it under Chest, marked as custom, with the Chest figure. Saving is blocked while the name or muscle group is empty.
 6. Adding a photo to Cable fly from the camera, and to the built-in Leg press from the gallery, shows each photo instead of the figure, in the list and full size. Removing a photo brings the figure back.
-7. Renaming Cable fly to "Cable crossover" and moving it to Shoulders updates it in the list. A built-in exercise offers only the photo to change, not its name, group or target.
+7. Renaming Cable fly to "Cable crossover" and moving it to Shoulders updates it in the list. Deleting Cable crossover asks first, then removes it from the list. A built-in exercise offers only the photo to change: no Edit and no Delete.
 8. In Arabic, the list, the filter and the custom exercise form are in Arabic and right to left, and searching an Arabic name finds the exercise. After force-closing and reopening the app, custom exercises, edits and photos are still there.
 
 Automated in 03_build (not a phone check):
@@ -99,6 +101,7 @@ Automated in 03_build (not a phone check):
 - Your own photo can go on any exercise. Without one, each exercise shows GymR's figure with its muscles highlighted.
 - Compound exercises are listed under their main muscle group, and also under a Compound filter.
 - Custom exercises can be edited. Built-in exercises stay as they are, apart from their photo.
+- Added in 04_verify (owner, 2026-12-17): custom exercises can be deleted; built-in ones can't.
 
 ## Open questions
 None. Spec approved by the owner on 2026-12-17.

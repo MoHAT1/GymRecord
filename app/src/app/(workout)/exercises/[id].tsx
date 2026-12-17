@@ -1,4 +1,5 @@
-// Exercise detail: the exercise in full, its photo (add, change, remove), and Edit for custom ones.
+// Exercise detail: the exercise in full, its photo (add, change, remove), and Edit and Delete
+// for custom ones.
 // Design: features/exercise-library/02_design.md, "Exercise detail".
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ import { ExerciseImage } from '@/components/ExerciseImage';
 import { PhotoSourceSheet } from '@/components/PhotoSourceSheet';
 import { PhotoViewer } from '@/components/PhotoViewer';
 import { StackScreen } from '@/components/StackScreen';
-import { setExercisePhoto } from '@/db/exerciseRepo';
+import { deleteCustomExercise, setExercisePhoto } from '@/db/exerciseRepo';
 import { useExercise } from '@/db/useExercises';
 import { exerciseName, exerciseTarget, type Exercise } from '@/lib/exercises';
 import { deletePhoto, photoUri, storePhoto } from '@/lib/photos';
@@ -54,25 +55,55 @@ export default function ExerciseDetailScreen() {
       {state.status === 'ready' && !exercise ? (
         <EmptyState title={t('exerciseLibrary.notFound')} />
       ) : null}
-      {exercise ? <Detail exercise={exercise} onChanged={reload} /> : null}
+      {exercise ? (
+        <Detail exercise={exercise} onChanged={reload} onDeleted={() => router.back()} />
+      ) : null}
     </StackScreen>
   );
 }
 
-function Detail({ exercise, onChanged }: { exercise: Exercise; onChanged: () => void }) {
+function Detail({
+  exercise,
+  onChanged,
+  onDeleted,
+}: {
+  exercise: Exercise;
+  onChanged: () => void;
+  onDeleted: () => void;
+}) {
   const { t } = useTranslation();
   const { colors } = useSettings();
   const { width } = useWindowDimensions();
   const [sourceOpen, setSourceOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
 
   useEffect(() => {
     if (!saveFailed) return;
     const timer = setTimeout(() => setSaveFailed(false), 4000);
     return () => clearTimeout(timer);
   }, [saveFailed]);
+
+  useEffect(() => {
+    if (!deleteFailed) return;
+    const timer = setTimeout(() => setDeleteFailed(false), 4000);
+    return () => clearTimeout(timer);
+  }, [deleteFailed]);
+
+  const onDelete = async () => {
+    setConfirmDelete(false);
+    try {
+      if (!(await deleteCustomExercise(exercise.id))) throw new Error('not deleted');
+    } catch {
+      setDeleteFailed(true);
+      return;
+    }
+    deletePhoto(exercise.photoPath); // only after the row is gone
+    onDeleted();
+  };
 
   const replacePhoto = async (newPath: string | null) => {
     const old = exercise.photoPath;
@@ -159,6 +190,22 @@ function Detail({ exercise, onChanged }: { exercise: Exercise; onChanged: () => 
             onPress={() => setSourceOpen(true)}
           />
         )}
+
+        {exercise.isCustom ? (
+          <View style={styles.deleteArea}>
+            {deleteFailed ? (
+              <AppText accessibilityLiveRegion="polite" style={{ color: colors.danger }}>
+                {t('exerciseLibrary.deleteFailed')}
+              </AppText>
+            ) : null}
+            <Button
+              kind="danger"
+              icon="trash-can-outline"
+              label={t('exerciseLibrary.delete')}
+              onPress={() => setConfirmDelete(true)}
+            />
+          </View>
+        ) : null}
       </ScrollView>
 
       <PhotoSourceSheet
@@ -175,6 +222,15 @@ function Detail({ exercise, onChanged }: { exercise: Exercise; onChanged: () => 
         cancelLabel={t('common.cancel')}
         onConfirm={onRemove}
         onCancel={() => setConfirmRemove(false)}
+      />
+      <ConfirmSheet
+        visible={confirmDelete}
+        title={t('exerciseLibrary.deleteTitle', { name: exerciseName(exercise, t) })}
+        message={t('exerciseLibrary.deleteMessage')}
+        confirmLabel={t('exerciseLibrary.deleteConfirm')}
+        cancelLabel={t('common.cancel')}
+        onConfirm={onDelete}
+        onCancel={() => setConfirmDelete(false)}
       />
       <PhotoViewer
         uri={viewing && exercise.photoPath ? photoUri(exercise.photoPath) : null}
@@ -200,4 +256,5 @@ const styles = StyleSheet.create({
   infoLabel: { flex: 1 },
   buttonRow: { flexDirection: 'row', gap: spacing.md },
   half: { flex: 1 },
+  deleteArea: { gap: spacing.sm, marginTop: spacing.lg },
 });

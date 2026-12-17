@@ -89,7 +89,12 @@
     "muscleGroup": "المجموعة العضلية",
     "type": "النوع",
     "loadFailed": "تعذّر تحميل التمارين",
-    "notFound": "هذا التمرين لم يعد موجودًا."
+    "notFound": "هذا التمرين لم يعد موجودًا.",
+    "delete": "حذف التمرين",
+    "deleteTitle": "حذف \"{{name}}\"؟",
+    "deleteMessage": "سيُحذف نهائيًا مع صورته.",
+    "deleteConfirm": "حذف",
+    "deleteFailed": "تعذّر حذف التمرين. حاول مرة أخرى."
   },
   "exerciseForm": {
     "newTitle": "تمرين جديد",

@@ -89,7 +89,12 @@
     "muscleGroup": "Muscle group",
     "type": "Type",
     "loadFailed": "Couldn't load exercises",
-    "notFound": "This exercise isn't here any more."
+    "notFound": "This exercise isn't here any more.",
+    "delete": "Delete exercise",
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteMessage": "It will be gone for good, with its photo.",
+    "deleteConfirm": "Delete",
+    "deleteFailed": "Couldn't delete the exercise. Try again."
   },
   "exerciseForm": {
     "newTitle": "New exercise",

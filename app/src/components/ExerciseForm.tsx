@@ -72,6 +72,7 @@ export function ExerciseForm({
   const [groupSheet, setGroupSheet] = useState(false);
   const [sourceSheet, setSourceSheet] = useState(false);
   const [pendingLeave, setPendingLeave] = useState<(() => void) | null>(null);
+  const [leaving, setLeaving] = useState<(() => void) | null>(null);
 
   const set = <K extends keyof CustomExerciseInput>(key: K, value: CustomExerciseInput[K]) =>
     setInput((current) => ({ ...current, [key]: value }));
@@ -83,7 +84,7 @@ export function ExerciseForm({
     (Object.keys(initial) as (keyof CustomExerciseInput)[]).some((k) => input[k] !== initial[k]);
 
   // Closing with unsaved changes asks first (✕, Back gesture, Android back button).
-  usePreventRemove(dirty && !done, ({ data }) => {
+  usePreventRemove(dirty && !done && !leaving, ({ data }) => {
     setPendingLeave(() => () => navigation.dispatch(data.action));
   });
 
@@ -93,6 +94,12 @@ export function ExerciseForm({
     if (existing) router.back();
     else router.replace(`/exercises/${done.id}`);
   }, [done, existing, router]);
+
+  // Discard works the same way: leaving straight from the sheet would hit the guard again
+  // (it is still on until the next render) and ask a second time.
+  useEffect(() => {
+    leaving?.();
+  }, [leaving]);
 
   const save = async () => {
     if (!valid || !input.muscleGroup) {
@@ -278,9 +285,8 @@ export function ExerciseForm({
         confirmLabel={t('exerciseForm.discard')}
         cancelLabel={t('exerciseForm.keepEditing')}
         onConfirm={() => {
-          const leave = pendingLeave;
+          setLeaving(() => pendingLeave);
           setPendingLeave(null);
-          leave?.();
         }}
         onCancel={() => setPendingLeave(null)}
       />

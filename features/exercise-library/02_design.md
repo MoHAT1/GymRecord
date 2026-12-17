@@ -12,7 +12,7 @@ Status: approved by the owner on 2026-12-17. The sketches show the dark theme in
 | 4 | Pull-up and Weighted pull-up under Lats; Reps only mark | Exercises (row badges) |
 | 5 | Create a custom exercise; Save blocked until name and group | New exercise form, Muscle group sheet |
 | 6 | Photo from camera or gallery; shows instead of figure; remove brings figure back | Exercise detail, Photo source sheet, Photo viewer |
-| 7 | Edit a custom exercise; built-in only allows a photo | Exercise detail, Edit exercise form |
+| 7 | Edit or delete a custom exercise; built-in only allows a photo | Exercise detail, Edit exercise form |
 | 8 | Arabic, right to left, Arabic search; kept after restart | Exercises in Arabic; all screens |
 
 ## The GymR body figures
@@ -221,6 +221,11 @@ Figures are never mirrored in Arabic: a body looks the same either way.
   - With a photo: **Change photo** (secondary) and **Remove photo** (danger) side by side.
   - Custom exercises also have **Edit** in the header's end corner. Built-in exercises have no Edit button: only their photo can change (AC 7).
 - **Remove photo** asks first, in a bottom sheet: "Remove this photo? The figure will show instead." with **Remove** (danger) and **Cancel** (secondary).
+- **Delete exercise** (added in 04_verify, owner 2026-12-17):
+  - Custom exercises only: a danger button with a bin icon, under the photo buttons with extra space above it. Built-in exercises don't have it.
+  - It asks first, in a bottom sheet: 'Delete "Cable fly"? It will be gone for good, with its photo.' with **Delete** (danger) and **Cancel** (secondary).
+  - After deleting, the screen goes back to the list, which no longer shows the exercise.
+  - Error: the exercise stays, and "Couldn't delete the exercise. Try again." shows above the button for 4 seconds.
 - States:
   - Loading: none worth showing; the exercise is already in memory from the list.
   - Error (the photo can't be saved or removed): the image stays as it was, and a short message at the bottom says "Couldn't save the photo. Try again." It hides after 4 seconds, like Settings' save message.
