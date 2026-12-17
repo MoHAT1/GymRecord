@@ -1,7 +1,7 @@
 ---
 title: Routines
 description: Create, edit and delete titled routines of exercises, with supersets; every workout starts from one
-status: verify
+status: done
 ---
 # Routines - feature record
 
