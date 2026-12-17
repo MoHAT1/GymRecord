@@ -20,18 +20,22 @@ The owner and their friends. No public store release for now; builds are shared 
 ## Roadmap (feature slugs for `features/`)
 | Slug | Feature | Release |
 |---|---|---|
-| `workout-logging` | start a session, pick exercises (built-in list plus custom ones), log sets (weight × reps), finish | first |
+| `settings` | weight unit (kg/lb), height unit (cm/ft-in), language (English/Arabic), theme (dark/light), about | first |
+| `exercise-library` | built-in exercises by muscle group (with figures) and search, each with its target; custom exercises with name, target and optional photo | first |
+| `routines` | titled routines of exercises, with supersets; every workout starts from one | first |
+| `workout-logging` | start a workout from a routine (now or a past date), log sets (weight × reps, or reps only) and supersets, see last time's numbers, finish | first |
 | `workout-history` | list of past sessions; open one to see its sets | first |
 | `progress-charts` | bodyweight over time, and weight lifted per exercise over time (best set, volume, personal records) | first |
 | `body-metrics` | log weight, height, body fat %, lean muscle mass; see each over time | first |
-| `settings` | weight unit (kg/lb), height unit (cm/ft-in), language (English/Arabic), theme (dark/light), about | first |
-| `data-export` | export all data to a file, and import it back | first |
-| `rest-timer` | countdown between sets, with an alert | later |
-| `routines` | save a workout as a template and start from it | later |
+| `data-export` | export all data, including exercise photos, to a file, and import it back | first |
 
-Suggested build order: `settings` → `workout-logging` → `workout-history` → `body-metrics` → `progress-charts` → `data-export`. Each one builds on the data the one before it creates.
+Suggested build order: `settings` → `exercise-library` → `routines` → `workout-logging` → `workout-history` → `body-metrics` → `progress-charts` → `data-export`. Each one builds on the data the one before it creates.
+
+Every workout starts from a routine: there is no empty one-off workout.
 
 ## Out of scope for now
 - Accounts, cloud sync, any server.
 - Public release on Google Play or the App Store.
 - Social features, wearables, nutrition tracking.
+- Rest timers (dropped by the owner, 2026-12-17).
+- Warm-up sets and workout notes (not for now; may come later).
