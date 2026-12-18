@@ -2,7 +2,7 @@
 
 A gym tracker for Android (iOS later). Log workouts fast between sets, and see your strength and body change over time. Everything stays on your phone: no account, no server.
 
-In English and Arabic (right to left), with kg or lb and cm or ft/in.
+In English and Arabic, with kg or lb and cm or ft/in.
 
 ## What it does
 - **Exercises:** built-in exercises by muscle group, with body figures showing the muscles worked; add your own with a photo.
