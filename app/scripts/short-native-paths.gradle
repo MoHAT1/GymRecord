@@ -1,0 +1,20 @@
+// Gradle init script used by build-apk.ps1, for the native (C++) modules:
+// - CMAKE_OBJECT_PATH_MAX makes CMake shorten long object paths with a hash, to stay under
+//   Windows' 260-character limit. 240, not lower: the object folder alone can be ~140 characters,
+//   and when even the hashed path doesn't fit, CMake keeps the long one.
+// - The "compile" job pool runs at most 4 compilers per module. Ninja's default (CPUs + 2) across
+//   several modules at once ran clang out of memory on a 16 GB PC. build-apk.ps1 also passes
+//   --max-workers=2, so at most 2 modules build at once.
+def nativeArguments = [
+    '-DCMAKE_OBJECT_PATH_MAX=240',
+    '-DCMAKE_JOB_POOLS=compile=4',
+    '-DCMAKE_JOB_POOL_COMPILE=compile',
+]
+allprojects {
+    plugins.withId('com.android.library') {
+        android.defaultConfig.externalNativeBuild.cmake.arguments(*nativeArguments)
+    }
+    plugins.withId('com.android.application') {
+        android.defaultConfig.externalNativeBuild.cmake.arguments(*nativeArguments)
+    }
+}

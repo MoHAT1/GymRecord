@@ -30,7 +30,9 @@ status: decided
 - `expo prebuild` generates the native `android/` folder on every build; it is never committed.
 - Release builds are signed with GymRecord's key, kept **outside the repo** in `D:\Projects\gymrecord-signing\` (`gymrecord-release.jks` and `gymrecord-signing.properties` with its passwords). Back that folder up: an update installs over an earlier APK only when it is signed with the same key.
 - `plugins/withReleaseSigning.js` (an Expo config plugin) makes the release build use that key. `scripts/build-apk.ps1` passes the key to Gradle as `GYMRECORD_*` properties.
-- Releases go on the GitHub repo's Releases page, with the APK attached.
+- The native (C++) build passes Windows' 260-character path limit from `D:\Projects\gym-tracker\app`, so the script builds on a copy of `app/` at `D:\gr\app` (kept between builds; safe to delete). `scripts/short-native-paths.gradle` also shortens object paths and caps parallel compilers, and Gradle runs with `--max-workers=2`, so the build fits in 16 GB of memory. A first build takes about 15 minutes.
+- The Android SDK command-line tools now use the `android` command (`android --no-metrics sdk install …`) instead of `sdkmanager`; the script installs the platform, build tools and NDK that React Native asks for.
+- Releases go on the GitHub repo's Releases page (https://github.com/MoHAT1/GymRecord, private), with the APK attached.
 
 03_build's check is: test, lint and type check all pass.
 
