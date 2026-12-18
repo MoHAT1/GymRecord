@@ -1,7 +1,7 @@
 ---
 title: Progress charts
 description: See each exercise's weight, volume and personal records over time on the Progress tab
-status: verify
+status: done
 ---
 # Progress charts - feature record
 
