@@ -4,5 +4,5 @@
 - [Exercise library](exercise-library/CONTEXT.md) - Browse built-in exercises by muscle group (with figures) or search, and add, edit and delete your own with a name, target and optional photo (done)
 - [Routines](routines/CONTEXT.md) - Create, edit and delete titled routines of exercises, with supersets; every workout starts from one (done)
 - [Settings](settings/CONTEXT.md) - Choose weight unit, height unit, language (English/Arabic) and theme, and see the app version; choices are kept after a restart (done)
-- [Workout history](workout-history/CONTEXT.md) - See past workouts newest first, open one to see its sets, and fix or delete it (verify)
+- [Workout history](workout-history/CONTEXT.md) - See past workouts newest first, open one to see its sets, and fix or delete it (done)
 - [Workout logging](workout-logging/CONTEXT.md) - Start a workout from a routine (now or on a past date), log sets and supersets, see last time's numbers, and finish (done)

@@ -1,7 +1,7 @@
 ---
 title: Workout history
 description: See past workouts newest first, open one to see its sets, and fix or delete it
-status: verify
+status: done
 ---
 # Workout history - feature record
 
