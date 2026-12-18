@@ -34,7 +34,7 @@ status: decided
 - App restart (language change): `expo-updates` `reloadAsync`.
 - Local storage: `expo-sqlite`, one database on the phone, schema in `_shared/data-model.md`.
 - Small app state (settings, theme): React context (`src/settings/SettingsProvider.tsx`).
-- Charts: drawn with `react-native-svg` (`src/components/LineChart.tsx`, `BarChart.tsx`), not a chart library (owner, 2026-12-18, replacing the planned `react-native-gifted-charts`): right-to-left time, drag to pick a point and a value axis that starts near the lowest value needed full control. The chart maths (scales, ticks, picking) is in `src/lib/progress.ts`, with unit tests.
+- Charts: drawn with `react-native-svg` (`src/components/LineChart.tsx`, `BarChart.tsx`, `PieChart.tsx`), not a chart library (owner, 2026-12-18, replacing the planned `react-native-gifted-charts`): right-to-left time, drag to pick a point and a value axis that starts near the lowest value needed full control. The chart maths (scales, ticks, picking) is in `src/lib/progress.ts`, with unit tests.
 - Languages: `i18next` with `react-i18next`; React Native's `I18nManager` for right-to-left layout.
 - Export and import: `expo-file-system`, `expo-sharing`, `expo-document-picker`.
 - Drawings (body figures): `react-native-svg`.

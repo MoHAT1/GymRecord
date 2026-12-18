@@ -304,12 +304,15 @@ export function valueScale(values: readonly number[], fromZero: boolean): Scale 
   }
 }
 
-/** The time axis: from the range's start (or the first point for All) to today. */
-export function timeDomain(points: readonly Point[], range: Range, now: Date): { from: number; to: number } {
+/**
+ * The time axis: from the range's start (or, for All, the first point's time: `firstAt`) to today.
+ * Shared by the exercise charts and the bodyweight chart.
+ */
+export function timeDomain(firstAt: number | null, range: Range, now: Date): { from: number; to: number } {
   const start = rangeStart(range, now);
   const to = now.getTime();
   if (start) return { from: start.getTime(), to };
-  const first = points.length ? time(points[0].startedAt) : to;
+  const first = firstAt ?? to;
   // At least a week wide, so a first workout today isn't squeezed against the edge.
   return { from: Math.min(first, to - 7 * 86400000), to };
 }

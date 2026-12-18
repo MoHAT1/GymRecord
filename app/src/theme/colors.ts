@@ -13,6 +13,10 @@ export type Palette = {
   success: string;
   warning: string;
   danger: string;
+  /** Body composition slices (owner): yellow fat, red lean muscle, blue the rest. */
+  chartFat: string;
+  chartMuscle: string;
+  chartOther: string;
 };
 
 export const palettes: Record<ThemeName, Palette> = {
@@ -28,6 +32,9 @@ export const palettes: Record<ThemeName, Palette> = {
     success: '#3DD68C',
     warning: '#FFB547',
     danger: '#FF5C6C',
+    chartFat: '#FFB547',
+    chartMuscle: '#FF5C6C',
+    chartOther: '#4C9BFF',
   },
   light: {
     background: '#FFFFFF',
@@ -41,5 +48,8 @@ export const palettes: Record<ThemeName, Palette> = {
     success: '#1E9E5E',
     warning: '#C77700',
     danger: '#D32F3F',
+    chartFat: '#C77700',
+    chartMuscle: '#D32F3F',
+    chartOther: '#1F6FD1',
   },
 };

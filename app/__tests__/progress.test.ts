@@ -223,11 +223,11 @@ describe('AC 4: time ranges', () => {
   });
 
   it('time labels: Sundays for 1M, month starts otherwise, at most 6', () => {
-    const month = timeDomain([], '1M', NOW);
+    const month = timeDomain(null, '1M', NOW);
     expect(timeTicks(month.from, month.to, '1M').map((d) => d.getDate())).toEqual([22, 29, 6, 13]);
-    const three = timeDomain([], '3M', NOW);
+    const three = timeDomain(null, '3M', NOW);
     expect(timeTicks(three.from, three.to, '3M').map((d) => d.getMonth())).toEqual([9, 10, 11]);
-    const year = timeDomain([], '1Y', NOW);
+    const year = timeDomain(null, '1Y', NOW);
     expect(timeTicks(year.from, year.to, '1Y').length).toBeLessThanOrEqual(6);
   });
 

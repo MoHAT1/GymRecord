@@ -516,5 +516,115 @@
     },
     "recordA11y": "{{label}}: {{value}}، {{date}}. يفتح الجلسة.",
     "volumeLine": "الحجم: {{value}} {{unit}}"
+  },
+  "body": {
+    "names": {
+      "weight": "الوزن",
+      "body_fat": "نسبة الدهون",
+      "lean_muscle_mass": "الكتلة العضلية",
+      "height": "الطول"
+    },
+    "tileNames": {
+      "weight": "الوزن",
+      "body_fat": "الدهون",
+      "lean_muscle_mass": "العضلات",
+      "height": "الطول"
+    },
+    "inSentence": {
+      "weight": "وزنك",
+      "body_fat": "نسبة الدهون",
+      "lean_muscle_mass": "الكتلة العضلية",
+      "height": "طولك"
+    },
+    "log": "تسجيل",
+    "logTitle": "تسجيل قياس",
+    "logMeasurement": "تسجيل قياس",
+    "logMetric": {
+      "weight": "تسجيل الوزن",
+      "body_fat": "تسجيل نسبة الدهون",
+      "lean_muscle_mass": "تسجيل الكتلة العضلية",
+      "height": "تسجيل الطول"
+    },
+    "emptyTitle": "لا قياسات بعد",
+    "emptyMessage": "سجّل وزنك ونسبة الدهون والكتلة العضلية وطولك لتراها هنا.",
+    "loadFailed": "تعذّر تحميل قياساتك",
+    "notLogged": "لم يُسجَّل بعد",
+    "changeSince": "{{arrow}} {{amount}} منذ {{date}}",
+    "noChangeSince": "لا تغيير منذ {{date}}",
+    "goalToLose": "الهدف {{goal}} · بقي {{amount}} لإنقاصها",
+    "goalToGain": "الهدف {{goal}} · بقي {{amount}} لزيادتها",
+    "goalReached": "تحقّق الهدف",
+    "goalOnly": "الهدف {{goal}}",
+    "bmi": "مؤشر كتلة الجسم",
+    "bmiFrom": "من {{weight}} و{{height}}",
+    "bmiNeeds": "سجّل {{what}} لترى مؤشر كتلة الجسم.",
+    "compositionTitle": "تركيب الجسم",
+    "compositionHeading": "تركيب الجسم · {{date}}",
+    "compositionDates": "الوزن {{weight}} · الدهون {{bodyFat}} · العضلات {{lean}}",
+    "compositionNeeds": "سجّل {{what}} لترى تركيب جسمك.",
+    "doesNotFit": "مجموع الدهون والكتلة العضلية أكبر من وزنك. راجع آخر قياساتك.",
+    "slices": {
+      "fat": "الدهون",
+      "muscle": "الكتلة العضلية",
+      "other": "أخرى"
+    },
+    "sliceDetail": "{{percent}} % · {{value}}",
+    "and": "{{first}} و{{last}}",
+    "todayUpper": "اليوم",
+    "whenHeading": "الوقت",
+    "measurementsHeading": "القياسات",
+    "date": "التاريخ",
+    "time": "الساعة",
+    "last": "آخر قياس: {{value}}",
+    "needOne": "املأ قياسًا واحدًا على الأقل.",
+    "ranges": {
+      "weight": "أدخل رقمًا من 1 إلى 999.99.",
+      "bodyFat": "أدخل رقمًا من 1 إلى 75.",
+      "heightCm": "أدخل رقمًا من 50 إلى 250.",
+      "heightFtIn": "أدخل طولًا من 1 قدم 8 إنش إلى 8 أقدام 2 إنش.",
+      "empty": "أدخل رقمًا."
+    },
+    "saveFailed": "تعذّر الحفظ. حاول مرة أخرى.",
+    "feetInches": "{{feet}} قدم {{inches}} إنش",
+    "valueUnit": "{{value}} {{unit}}",
+    "percent": "%",
+    "entriesHeading": "القياسات · {{count}}",
+    "entryWhen": "{{date}} · {{time}}",
+    "emptyMetric": {
+      "weight": "لا أوزان مسجّلة بعد",
+      "body_fat": "لا قياسات للدهون بعد",
+      "lean_muscle_mass": "لا قياسات للكتلة العضلية بعد",
+      "height": "لا قياسات للطول بعد"
+    },
+    "editTitle": {
+      "weight": "تعديل الوزن",
+      "body_fat": "تعديل نسبة الدهون",
+      "lean_muscle_mass": "تعديل الكتلة العضلية",
+      "height": "تعديل الطول"
+    },
+    "editEntry": "تعديل القياس",
+    "deleteEntry": "حذف القياس",
+    "deleteTitle": "حذف هذا القياس؟",
+    "deleteMessage": "{{value}} · {{when}}. لا يمكن التراجع عن ذلك.",
+    "deleteConfirm": "حذف",
+    "deleteFailed": "تعذّر حذف القياس. حاول مرة أخرى.",
+    "setGoal": "تحديد هدف",
+    "changeGoal": "تغيير الهدف",
+    "removeGoal": "إزالة الهدف",
+    "goalHint": "حدّد وزنًا مستهدفًا لترى كم بقي لك.",
+    "goalTitle": "الوزن المستهدف",
+    "goalLabel": "الوزن المستهدف",
+    "latestWeight": "آخر وزن لك: {{value}}",
+    "goalLine": "الهدف",
+    "emptyRange": {
+      "1M": "لا أوزان في الشهر الماضي",
+      "3M": "لا أوزان في آخر 3 أشهر",
+      "6M": "لا أوزان في آخر 6 أشهر",
+      "1Y": "لا أوزان في السنة الماضية",
+      "All": "لا أوزان مسجّلة بعد"
+    },
+    "chartA11y": "رسم الوزن. المحدد: {{point}}",
+    "pointA11y": "{{date}}: {{value}}",
+    "openMetric": "{{name}}: {{value}}. يفتح قياسات {{what}}."
   }
 }

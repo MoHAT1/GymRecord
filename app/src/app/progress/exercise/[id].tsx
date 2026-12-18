@@ -118,7 +118,7 @@ function Progress({
   const found = shown.findIndex((p) => p.workoutId === pickedWorkout);
   const selected = found >= 0 ? found : shown.length - 1;
   const picked: Point | undefined = shown[selected];
-  const domain = timeDomain(all, range, now);
+  const domain = timeDomain(all.length ? Date.parse(all[0].startedAt) : null, range, now);
   const fromZero = metric === 'volume' || metric === 'totalReps';
   const scale = valueScale(
     shown.map((p) => p.value),

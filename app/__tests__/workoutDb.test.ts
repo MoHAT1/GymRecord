@@ -67,10 +67,10 @@ async function entryFor(workoutId: number, exerciseId: number) {
 }
 
 describe('database', () => {
-  it('migrates to version 4 with the workout tables', async () => {
+  it('migrates to the latest version with the workout tables', async () => {
     const db = await getDb();
     const v = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-    expect(v?.user_version).toBe(4);
+    expect(v?.user_version).toBe(5);
     const tables = await db.getAllAsync<{ name: string }>(
       "SELECT name FROM sqlite_master WHERE type = 'table' AND name LIKE 'workout%' ORDER BY name",
     );

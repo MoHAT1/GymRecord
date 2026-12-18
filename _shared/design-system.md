@@ -24,6 +24,9 @@ Starting values: change them here and every screen follows.
 | success | `#3DD68C` | `#1E9E5E` | personal records, saved |
 | warning | `#FFB547` | `#C77700` | unsaved changes |
 | danger | `#FF5C6C` | `#D32F3F` | delete, errors |
+| chart-fat | `#FFB547` yellow | `#C77700` | body fat slice (added with `body-metrics`) |
+| chart-muscle | `#FF5C6C` red | `#D32F3F` | lean muscle slice (added with `body-metrics`) |
+| chart-other | `#4C9BFF` blue | `#1F6FD1` | the rest of the weight (added with `body-metrics`) |
 
 ## Typography
 System font (Roboto on Android, SF Pro on iOS).
@@ -45,7 +48,8 @@ System font (Roboto on Android, SF Pro on iOS).
 - **Set row**: set number, weight, reps, done check.
 - **List row**: title, subtitle, chevron.
 - **Stat tile**: label, big number, unit, change since last time. The change is `success` when up and `text-muted` when down (never `danger`: a lighter week isn't a mistake). A tile can end with a date and a chevron instead, which makes it tappable (personal records, number in `success`). On a surface card it sits on `surface-raised`. (Extended with `progress-charts`.)
-- **Line chart**: primary line on surface card; one series per chart. A value axis on the start side with its unit on top, 3 to 5 round numbers and faint `border` grid lines; a time axis along the bottom. Points are 8-wide dots; the picked one gets a 16-wide `primary` ring on `background`. A single point is a dot with no line. In Arabic, time runs right to left (newest on the left) and the value axis is on the right. Tap picks the nearest point by date, a horizontal drag moves the pick, and TalkBack swipes through the points. Drawn with `react-native-svg`. (Extended with `progress-charts`.)
+- **Line chart**: primary line on surface card; one series per chart. A value axis on the start side with its unit on top, 3 to 5 round numbers and faint `border` grid lines; a time axis along the bottom. Points are 8-wide dots; the picked one gets a 16-wide `primary` ring on `background`. A single point is a dot with no line. In Arabic, time runs right to left (newest on the left) and the value axis is on the right. Tap picks the nearest point by date, a horizontal drag moves the pick, and TalkBack swipes through the points. Drawn with `react-native-svg`. (Extended with `progress-charts`.) An optional reference line (a goal): dashed `success`, with its label at the end, and kept inside the value axis. (Added with `body-metrics`.)
+- **Pie chart**: a donut 160 across with a 28-wide ring, slices clockwise from the top with a 2 gap between them, an empty ring in `surface-raised`, a big number in the middle, and a legend beside it (colour dot, name, then the detail in Label style). The legend carries the numbers for TalkBack; the drawing is hidden from it. (Added with `body-metrics`.)
 - **Bar chart**: one series of vertical bars on a surface card, with a label under each in Label style (every other one when they don't fit). The picked bar is `primary`, the others `primary` at 45%, and an empty bar is a 2-high stub in `border`. Each bar's touch area is at least 48 high and as wide as its column. No value axis: the numbers go in tiles above it. Mirrors in Arabic, newest bar on the left. (Added with `progress-charts`.)
 - **Segmented control**: two or more options side by side in one rounded container (radius 12, `surface-raised` background, 48 high); the selected option is filled with `primary`, its text in `on-primary`. Mirrors in right to left. A label too long for its segment stays on one line and shrinks to fit, down to 80% of its size. (Added with `settings`.)
 - **Bottom tab bar**: Workout, History, Progress, Body, Settings.
@@ -53,7 +57,7 @@ System font (Roboto on Android, SF Pro on iOS).
 - **Empty state**: short message plus one action button.
 - **Stack header**: back arrow (or ✕ on forms) at the start, screen title, an optional compact secondary button at the end. The back arrow flips in Arabic. (Added with `exercise-library`.)
 - **Search field**: `surface` input, 48 high, radius 12, search icon at the start, ✕ at the end once there is text. (Added with `exercise-library`.)
-- **Text input**: same container as the search field without the icon; label above in the Label style; error text under it in `danger`, with a `danger` outline. (Added with `exercise-library`.)
+- **Text input**: same container as the search field without the icon; label above in the Label style; error text under it in `danger`, with a `danger` outline. (Added with `exercise-library`.) It can end with a unit in Label style inside the box, and have a muted hint under it; numbers open the decimal keypad. Feet and inches are two boxes side by side. (Extended with `body-metrics`.)
 - **Switch**: the platform switch, `primary` when on, in a row with a title and an optional muted explanation. (Added with `exercise-library`.)
 - **Badge**: small rounded label (radius 8, Label style). Primary outline for "Custom"; `text-muted` on `surface-raised` for the others. (Added with `exercise-library`.)
 - **Body figure**: the GymR body (front and back, drawn as vector shapes) with muscles highlighted: body `surface-raised`, lines `border`, main muscle `primary`, other muscles worked `primary` at 45%. Never mirrored in Arabic. (Added with `exercise-library`.)

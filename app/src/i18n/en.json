@@ -480,5 +480,115 @@
     },
     "recordA11y": "{{label}}: {{value}}, {{date}}. Opens the workout.",
     "volumeLine": "Volume: {{value}} {{unit}}"
+  },
+  "body": {
+    "names": {
+      "weight": "Weight",
+      "body_fat": "Body fat",
+      "lean_muscle_mass": "Lean muscle mass",
+      "height": "Height"
+    },
+    "tileNames": {
+      "weight": "Weight",
+      "body_fat": "Body fat",
+      "lean_muscle_mass": "Lean muscle",
+      "height": "Height"
+    },
+    "inSentence": {
+      "weight": "weight",
+      "body_fat": "body fat",
+      "lean_muscle_mass": "lean muscle mass",
+      "height": "height"
+    },
+    "log": "Log",
+    "logTitle": "Log measurement",
+    "logMeasurement": "Log measurement",
+    "logMetric": {
+      "weight": "Log weight",
+      "body_fat": "Log body fat",
+      "lean_muscle_mass": "Log lean muscle mass",
+      "height": "Log height"
+    },
+    "emptyTitle": "No measurements yet",
+    "emptyMessage": "Log your weight, body fat, lean muscle and height to see them here.",
+    "loadFailed": "Couldn't load your measurements",
+    "notLogged": "Not logged yet",
+    "changeSince": "{{arrow}} {{amount}} since {{date}}",
+    "noChangeSince": "No change since {{date}}",
+    "goalToLose": "Goal {{goal}} · {{amount}} to lose",
+    "goalToGain": "Goal {{goal}} · {{amount}} to gain",
+    "goalReached": "Goal reached",
+    "goalOnly": "Goal {{goal}}",
+    "bmi": "BMI",
+    "bmiFrom": "From {{weight}} and {{height}}",
+    "bmiNeeds": "Log your {{what}} to see your BMI.",
+    "compositionTitle": "BODY COMPOSITION",
+    "compositionHeading": "BODY COMPOSITION · {{date}}",
+    "compositionDates": "Weight {{weight}} · body fat {{bodyFat}} · lean muscle {{lean}}",
+    "compositionNeeds": "Log your {{what}} to see your body composition.",
+    "doesNotFit": "Your body fat and lean muscle add up to more than your weight. Check your latest entries.",
+    "slices": {
+      "fat": "Fat",
+      "muscle": "Lean muscle",
+      "other": "Other"
+    },
+    "sliceDetail": "{{percent}} % · {{value}}",
+    "and": "{{first}} and {{last}}",
+    "todayUpper": "TODAY",
+    "whenHeading": "WHEN",
+    "measurementsHeading": "MEASUREMENTS",
+    "date": "Date",
+    "time": "Time",
+    "last": "Last: {{value}}",
+    "needOne": "Fill in at least one measurement.",
+    "ranges": {
+      "weight": "Enter a number from 1 to 999.99.",
+      "bodyFat": "Enter a number from 1 to 75.",
+      "heightCm": "Enter a number from 50 to 250.",
+      "heightFtIn": "Enter a height from 1 ft 8 in to 8 ft 2 in.",
+      "empty": "Enter a number."
+    },
+    "saveFailed": "Couldn't save. Try again.",
+    "feetInches": "{{feet}} ft {{inches}} in",
+    "valueUnit": "{{value}} {{unit}}",
+    "percent": "%",
+    "entriesHeading": "ENTRIES · {{count}}",
+    "entryWhen": "{{date}} · {{time}}",
+    "emptyMetric": {
+      "weight": "No weigh-ins yet",
+      "body_fat": "No body fat entries yet",
+      "lean_muscle_mass": "No lean muscle mass entries yet",
+      "height": "No height entries yet"
+    },
+    "editTitle": {
+      "weight": "Edit weight",
+      "body_fat": "Edit body fat",
+      "lean_muscle_mass": "Edit lean muscle mass",
+      "height": "Edit height"
+    },
+    "editEntry": "Edit entry",
+    "deleteEntry": "Delete entry",
+    "deleteTitle": "Delete this entry?",
+    "deleteMessage": "{{value}} · {{when}}. This can't be undone.",
+    "deleteConfirm": "Delete",
+    "deleteFailed": "Couldn't delete the entry. Try again.",
+    "setGoal": "Set goal",
+    "changeGoal": "Change goal",
+    "removeGoal": "Remove goal",
+    "goalHint": "Set a goal weight to see how far you have to go.",
+    "goalTitle": "Weight goal",
+    "goalLabel": "Goal weight",
+    "latestWeight": "Your latest weight: {{value}}",
+    "goalLine": "Goal",
+    "emptyRange": {
+      "1M": "No weigh-ins in the last month",
+      "3M": "No weigh-ins in the last 3 months",
+      "6M": "No weigh-ins in the last 6 months",
+      "1Y": "No weigh-ins in the last year",
+      "All": "No weigh-ins yet"
+    },
+    "chartA11y": "Weight chart. Picked: {{point}}",
+    "pointA11y": "{{date}}: {{value}}",
+    "openMetric": "{{name}}: {{value}}. Opens your {{what}} entries."
   }
 }

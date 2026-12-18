@@ -3,6 +3,7 @@
 // A single point is a dot with no line. In Arabic, time runs right to left (newest on the left)
 // and the value axis is on the right. Tapping picks the nearest point by date, and dragging a
 // finger along the chart moves the pick; TalkBack swipes up and down through the points.
+// An optional reference line (the goal weight) is dashed, in success, with its label at the end.
 // Drawn with react-native-svg (owner, 2026-12-18), not a chart library.
 // Design: features/progress-charts/02_design.md, "Exercise progress" and "Notes for build".
 import { useState } from 'react';
@@ -31,6 +32,7 @@ export function LineChart({
   selected,
   onSelect,
   accessibilityLabel,
+  reference,
 }: {
   points: ChartPoint[];
   domain: { from: number; to: number };
@@ -41,6 +43,8 @@ export function LineChart({
   selected: number;
   onSelect: (index: number) => void;
   accessibilityLabel: string;
+  /** A dashed line across the chart, e.g. the goal weight; the scale must take it in. */
+  reference?: { value: number; label: string };
 }) {
   const { colors } = useSettings();
   const [width, setWidth] = useState(0);
@@ -135,6 +139,27 @@ export function LineChart({
                 </SvgText>
               );
             })}
+            {reference ? (
+              <Line
+                x1={plotLeft - EDGE / 2}
+                x2={plotRight + EDGE / 2}
+                y1={yAt(reference.value)}
+                y2={yAt(reference.value)}
+                stroke={colors.success}
+                strokeWidth={1.5}
+                strokeDasharray="6 4"
+              />
+            ) : null}
+            {reference ? (
+              <SvgText
+                x={rtl ? plotLeft : plotRight}
+                y={yAt(reference.value) - 6}
+                fontSize={11}
+                fill={colors.success}
+                textAnchor={rtl ? 'start' : 'end'}>
+                {reference.label}
+              </SvgText>
+            ) : null}
             {points.length > 1 ? (
               <Path d={line} stroke={colors.primary} strokeWidth={2.5} fill="none" strokeLinejoin="round" />
             ) : null}

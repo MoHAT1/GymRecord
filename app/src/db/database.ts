@@ -82,6 +82,17 @@ const MIGRATIONS: string[] = [
    );
    CREATE INDEX IF NOT EXISTS workout_set_by_exercise
      ON workout_set (workout_exercise_id, position);`,
+  // 5: body_metric; settings.goal_weight_value / goal_weight_unit (feature: body-metrics)
+  `CREATE TABLE IF NOT EXISTS body_metric (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     measured_at TEXT NOT NULL,
+     type TEXT NOT NULL,
+     value REAL NOT NULL,
+     unit TEXT NOT NULL
+   );
+   CREATE INDEX IF NOT EXISTS body_metric_by_type ON body_metric (type, measured_at);
+   ALTER TABLE settings ADD COLUMN goal_weight_value REAL;
+   ALTER TABLE settings ADD COLUMN goal_weight_unit TEXT;`,
 ];
 
 /**

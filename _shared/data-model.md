@@ -11,7 +11,7 @@ Every weight and length is stored **exactly as typed, with its unit** (value + u
 ## Tables
 | Table | Fields | Feature | State |
 |---|---|---|---|
-| settings | id (always 1), weight_unit (`kg`/`lb`, default `kg`), height_unit (`cm`/`ft_in`, default `cm`), language (`en`/`ar`, default `en`), theme (`dark`/`light`, default `dark`) | `settings` | built (migration 1) |
+| settings | id (always 1), weight_unit (`kg`/`lb`, default `kg`), height_unit (`cm`/`ft_in`, default `cm`), language (`en`/`ar`, default `en`), theme (`dark`/`light`, default `dark`), goal_weight_value and goal_weight_unit (`kg`/`lb`; both empty when there's no goal; migration 5) | `settings`, `body-metrics` (goal) | built (migrations 1, 5) |
 | app_state | key, value | `settings` (internal flags, not user data, e.g. open Settings after a language restart) | built (migration 1) |
 | exercise | id, builtin_key (unique; built-in only), name (custom only, as typed), muscle_group (one of 12, below), is_compound, target (custom only, optional), logs_weight (false = reps only), photo_path (optional, relative to the app's documents folder), is_custom, is_hidden (a deleted custom exercise that had been logged; migration 4) | `exercise-library`, `workout-logging` | built (migrations 2, 4) |
 | routine | id, title (trimmed, up to 60 characters), created_at, updated_at (ISO 8601 UTC text) | `routines` | built (migration 3) |
@@ -19,9 +19,15 @@ Every weight and length is stored **exactly as typed, with its unit** (value + u
 | workout | id, routine_id (cleared if the routine is deleted), title (copied from the routine), started_at, ended_at (empty while in progress; at most one such row, enforced by a unique index), logged_later (1 = entered afterwards for an earlier date: no timer) | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
 | workout_exercise | id, workout_id, exercise_id, position (0, 1, 2…), superset_group (copied from the routine at start; can change during the workout and when a past workout is edited; same numbering as routine_exercise) | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
 | workout_set | id, workout_exercise_id, position (set number 1, 2, 3…; in a superset, the round number, shared by the round's sets), weight_value (empty for reps-only), weight_unit (`kg`/`lb`, as chosen when typed), reps (1 to 999), completed_at | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
-| body_metric | id, measured_at, type, value, unit | `body-metrics` | planned |
+| body_metric | id, measured_at (ISO 8601 with the phone's time zone offset), type, value (as typed), unit; indexed on (type, measured_at) | `body-metrics` | built (migration 5) |
 
-body_metric `type` is one of: `weight` (unit `kg`/`lb`), `height` (unit `cm`/`ft_in`), `body_fat` (unit `%`), `lean_muscle_mass` (unit `kg`/`lb`). Height usually changes rarely; the latest value is used.
+body_metric `type` is one of: `weight` (unit `kg`/`lb`), `height` (unit `cm`/`ft_in`), `body_fat` (unit `%`), `lean_muscle_mass` (unit `kg`/`lb`). Logging several at once writes one row each, with the same `measured_at`, in one transaction. Any number a day; any row can be edited (value, unit, date and time) or deleted at any time. An edited value is saved as typed, in the unit chosen then; one not touched keeps its value and unit. Allowed values: weight, lean muscle mass and the goal 1 to 999.99; body fat 1 to 75; height 50 to 250 cm (20 to 98.43 total inches). No future `measured_at`. Queries are in `app/src/db/bodyRepo.ts`; the rules in `app/src/lib/body.ts`.
+
+Computed, not stored (`body-metrics`):
+- **Latest and change:** a metric's latest entry is the one with the latest `measured_at`, and with a tie the higher id. Its change is against the entry just before, in the unit shown now.
+- **BMI:** latest weight in kg ÷ (latest height in m)², shown with 1 decimal.
+- **Body composition:** of the latest weight, fat = weight × latest body fat %, lean muscle = the latest lean muscle mass, other = the rest. When fat + lean muscle is more than the weight, it isn't drawn.
+- **Goal:** "to lose" or "to gain" is the latest weight minus the goal, in the unit shown now; under 0.05 apart is reached.
 
 exercise `muscle_group` is one of: `glutes`, `quads`, `hamstrings`, `calves`, `lats`, `upper_back`, `lower_back`, `triceps`, `biceps`, `chest`, `shoulders`, `core`. Built-in exercises are listed in `app/src/db/builtinExercises.ts` and added (or kept in step) on every launch by `syncBuiltins`; their names and targets are in the translation files, and the other muscles they work (for the figure only) are in that list, not stored. Built-in rows can't be edited apart from `photo_path`, and can't be deleted. Custom rows can be deleted. Deleting one also deletes its `routine_exercise` rows, and a superset left with one exercise has its `superset_group` cleared, so it becomes a regular exercise (`routines`, owner-approved). If a `workout_exercise` points to it, the row is kept with `is_hidden = 1` instead: it leaves the Exercises list and every picker, but workouts keep its name, photo and sets (`workout-logging`, owner 2026-12-18). Otherwise the row is deleted and its photo file goes with it.
 
