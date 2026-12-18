@@ -48,6 +48,40 @@ const MIGRATIONS: string[] = [
      ON routine_exercise (routine_id, position);
    CREATE INDEX IF NOT EXISTS routine_exercise_by_exercise
      ON routine_exercise (exercise_id);`,
+  // 4: workout, workout_exercise, workout_set; exercise.is_hidden (feature: workout-logging)
+  `ALTER TABLE exercise ADD COLUMN is_hidden INTEGER NOT NULL DEFAULT 0;
+   CREATE TABLE IF NOT EXISTS workout (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     routine_id INTEGER REFERENCES routine(id),
+     title TEXT NOT NULL,
+     started_at TEXT NOT NULL,
+     ended_at TEXT,
+     logged_later INTEGER NOT NULL DEFAULT 0
+   );
+   CREATE UNIQUE INDEX IF NOT EXISTS workout_one_in_progress
+     ON workout ((ended_at IS NULL)) WHERE ended_at IS NULL;
+   CREATE TABLE IF NOT EXISTS workout_exercise (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     workout_id INTEGER NOT NULL REFERENCES workout(id),
+     exercise_id INTEGER NOT NULL REFERENCES exercise(id),
+     position INTEGER NOT NULL,
+     superset_group INTEGER
+   );
+   CREATE INDEX IF NOT EXISTS workout_exercise_by_workout
+     ON workout_exercise (workout_id, position);
+   CREATE INDEX IF NOT EXISTS workout_exercise_by_exercise
+     ON workout_exercise (exercise_id);
+   CREATE TABLE IF NOT EXISTS workout_set (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     workout_exercise_id INTEGER NOT NULL REFERENCES workout_exercise(id),
+     position INTEGER NOT NULL,
+     weight_value REAL,
+     weight_unit TEXT,
+     reps INTEGER NOT NULL,
+     completed_at TEXT NOT NULL
+   );
+   CREATE INDEX IF NOT EXISTS workout_set_by_exercise
+     ON workout_set (workout_exercise_id, position);`,
 ];
 
 /**

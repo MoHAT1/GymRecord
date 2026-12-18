@@ -13,6 +13,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { TAB_ICONS } from '@/components/ComingSoon';
 import { EmptyState } from '@/components/EmptyState';
 import { getFlag, setFlag } from '@/db/settingsRepo';
+import { useTabBarHidden } from '@/lib/fullScreen';
 import { OPEN_SETTINGS_FLAG, SettingsProvider, useSettings } from '@/settings/SettingsProvider';
 
 SplashScreen.preventAutoHideAsync();
@@ -60,6 +61,7 @@ function AppTabs() {
   const { t } = useTranslation();
   const { colors, settings } = useSettings();
   const router = useRouter();
+  const tabBarHidden = useTabBarHidden(); // the Workout screen is full screen
 
   // Keep the window background in the theme color, so nothing flashes white between screens.
   useEffect(() => {
@@ -85,7 +87,9 @@ function AppTabs() {
           headerShown: false,
           tabBarActiveTintColor: colors.primary,
           tabBarInactiveTintColor: colors.textMuted,
-          tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border },
+          tabBarStyle: tabBarHidden
+            ? { display: 'none' }
+            : { backgroundColor: colors.background, borderTopColor: colors.border },
           sceneStyle: { backgroundColor: colors.background },
         }}>
         <Tabs.Screen

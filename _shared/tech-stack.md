@@ -41,8 +41,10 @@ status: decided
 - Photos: `expo-image-picker` (camera, gallery, square crop), `expo-image-manipulator` (shrink to 1600 px JPEG), `expo-file-system` (kept in the app's documents folder), `expo-image` (display).
 - Gestures (pinch to zoom): `react-native-gesture-handler` with `react-native-reanimated`. The app's root is wrapped in `GestureHandlerRootView`.
 - Drag to reorder: `react-native-reorderable-list` (a FlatList built on Gesture Handler and Reanimated; pure JavaScript, so it runs in Expo Go).
+- Dates and times: `@react-native-community/datetimepicker` (the phone's own date and time pickers) and `expo-localization` (the phone's 12- or 24-hour setting). Dates and times are written with the app's own words and Western digits (`src/lib/workoutText.ts`), not the phone's locale format.
+- Full-screen screens: a screen that calls `useHideTabBar()` (`src/lib/fullScreen.ts`) hides the tab bar while it's mounted (the Workout screen).
 - Plural text ("3 exercises"): i18next plural keys (`_one`/`_other` in English, `_zero`/`_one`/`_two`/`_few`/`_many`/`_other` in Arabic). `src/i18n/pluralRules.ts` stands in if the phone has no `Intl.PluralRules`.
-- Tests: `jest-expo` with React Native Testing Library.
+- Tests: `jest-expo` with React Native Testing Library. Database code is tested against Node's built-in SQLite (`node:sqlite`, Node 22.5 or later), which stands in for `expo-sqlite` in `__tests__/workoutDb.test.ts`, so the real migrations and queries run.
 
 ## Conventions
 - Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router; a tab with screens on top of it is a folder group with a Stack, e.g. `src/app/(workout)/`), `src/components/` (`figures/` for the body drawings), `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).

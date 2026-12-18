@@ -18,6 +18,7 @@ import { PhotoViewer } from '@/components/PhotoViewer';
 import { StackScreen } from '@/components/StackScreen';
 import { deleteCustomExercise, setExercisePhoto } from '@/db/exerciseRepo';
 import { countRoutinesUsing } from '@/db/routineRepo';
+import { countWorkoutsUsing } from '@/db/workoutRepo';
 import { useExercise } from '@/db/useExercises';
 import { exerciseName, exerciseTarget, type Exercise } from '@/lib/exercises';
 import { deletePhoto, photoUri, storePhoto } from '@/lib/photos';
@@ -79,6 +80,7 @@ function Detail({
   const [confirmRemove, setConfirmRemove] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [routinesUsing, setRoutinesUsing] = useState(0);
+  const [workoutsUsing, setWorkoutsUsing] = useState(0);
   const [viewing, setViewing] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
   const [deleteFailed, setDeleteFailed] = useState(false);
@@ -95,25 +97,41 @@ function Detail({
     return () => clearTimeout(timer);
   }, [deleteFailed]);
 
-  // The sheet says how many routines will lose the exercise (routines design).
+  // The sheet says how many routines will lose the exercise (routines design), and that logged
+  // workouts keep it (workout-logging).
   const askDelete = () => {
-    countRoutinesUsing(exercise.id)
-      .then(setRoutinesUsing)
-      .catch(() => setRoutinesUsing(0))
+    Promise.all([
+      countRoutinesUsing(exercise.id).catch(() => 0),
+      countWorkoutsUsing(exercise.id).catch(() => 0),
+    ])
+      .then(([routines, workouts]) => {
+        setRoutinesUsing(routines);
+        setWorkoutsUsing(workouts);
+      })
       .finally(() => setConfirmDelete(true));
   };
 
   const onDelete = async () => {
     setConfirmDelete(false);
+    let outcome: Awaited<ReturnType<typeof deleteCustomExercise>> = null;
     try {
-      if (!(await deleteCustomExercise(exercise.id))) throw new Error('not deleted');
+      outcome = await deleteCustomExercise(exercise.id);
+      if (!outcome) throw new Error('not deleted');
     } catch {
       setDeleteFailed(true);
       return;
     }
-    deletePhoto(exercise.photoPath); // only after the row is gone
+    // A hidden exercise keeps its photo: logged workouts still show it.
+    if (outcome === 'deleted') deletePhoto(exercise.photoPath); // only after the row is gone
     onDeleted();
   };
+
+  const deleteMessage = [
+    workoutsUsing > 0 ? t('exerciseLibrary.deleteLogged') : t('exerciseLibrary.deleteMessage'),
+    routinesUsing > 0 ? t('exerciseLibrary.deleteRoutines', { count: routinesUsing }) : null,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const replacePhoto = async (newPath: string | null) => {
     const old = exercise.photoPath;
@@ -236,11 +254,7 @@ function Detail({
       <ConfirmSheet
         visible={confirmDelete}
         title={t('exerciseLibrary.deleteTitle', { name: exerciseName(exercise, t) })}
-        message={
-          routinesUsing > 0
-            ? `${t('exerciseLibrary.deleteMessage')} ${t('exerciseLibrary.deleteRoutines', { count: routinesUsing })}`
-            : t('exerciseLibrary.deleteMessage')
-        }
+        message={deleteMessage}
         confirmLabel={t('exerciseLibrary.deleteConfirm')}
         cancelLabel={t('common.cancel')}
         onConfirm={onDelete}

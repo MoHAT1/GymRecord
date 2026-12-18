@@ -42,7 +42,9 @@ export default function ExercisePickerScreen() {
   const minimum = PICK_MINIMUM[request.mode];
   const enough = picked.length >= minimum;
   const title =
-    request.mode === 'exercises'
+    request.purpose === 'workout'
+      ? t('workout.pickerTitle')
+      : request.mode === 'exercises'
       ? t('picker.exercisesTitle')
       : request.mode === 'superset'
         ? t('picker.supersetTitle')

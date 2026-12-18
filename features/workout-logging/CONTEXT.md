@@ -1,7 +1,7 @@
 ---
 title: Workout logging
 description: Start a workout from a routine (now or on a past date), log sets and supersets, see last time's numbers, and finish
-status: build
+status: verify
 ---
 # Workout logging - feature record
 

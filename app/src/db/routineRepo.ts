@@ -118,10 +118,15 @@ export async function updateRoutine(id: number, draft: RoutineDraft): Promise<vo
   });
 }
 
-/** Deletes a routine and its exercise list. Past workouts keep their own copy (workout-logging). */
+/**
+ * Deletes a routine and its exercise list. Workouts keep their own copy of its title and
+ * exercises; only their link to it is cleared (workout-logging), so a workout in progress
+ * carries on.
+ */
 export async function deleteRoutine(id: number): Promise<void> {
   const db = await getDb();
   await db.withExclusiveTransactionAsync(async (tx) => {
+    await tx.runAsync('UPDATE workout SET routine_id = NULL WHERE routine_id = ?', id);
     await tx.runAsync('DELETE FROM routine_exercise WHERE routine_id = ?', id);
     await tx.runAsync('DELETE FROM routine WHERE id = ?', id);
   });

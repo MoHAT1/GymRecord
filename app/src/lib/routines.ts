@@ -1,6 +1,6 @@
 // A routine's exercise list and the rules for editing it: order, supersets, no repeats.
 // Pure functions, so they are tested on their own; `workout-logging` reuses them for
-// mid-workout supersets. Design: features/routines/02_design.md, "Notes for build".
+// mid-workout changes (Add exercise, Make superset, Ungroup). Design: features/routines/02_design.md, "Notes for build".
 
 /** One card in the editor: a regular exercise, or a superset of 2 or more. */
 export type RoutineItem =
@@ -129,6 +129,30 @@ export function takeOutOfSuperset(items: RoutineItem[], exerciseId: number): Rou
       ];
     }),
   );
+}
+
+/**
+ * Group regular exercises already in the list into a new superset (Make superset, during a
+ * workout). It goes where the topmost of them was, with the exercises in the order given.
+ * Exercises that aren't regular ones in the list are skipped; with fewer than 2 left, nothing
+ * changes.
+ */
+export function groupInPlace(items: RoutineItem[], ids: number[]): RoutineItem[] {
+  const singles = new Set(singleIdsOf(items));
+  const picked = ids.filter((id, i) => singles.has(id) && ids.indexOf(id) === i);
+  if (picked.length < 2) return items;
+  const at = items.findIndex((it) => it.kind === 'single' && picked.includes(it.exerciseId));
+  const block: RoutineItem = { kind: 'superset', key: newKey(), exerciseIds: picked };
+  return items.flatMap((it, i): RoutineItem[] => {
+    if (i === at) return [block];
+    return it.kind === 'single' && picked.includes(it.exerciseId) ? [] : [it];
+  });
+}
+
+/** Ungroup the superset that holds this exercise (the key-free form, for the workout). */
+export function ungroupContaining(items: RoutineItem[], exerciseId: number): RoutineItem[] {
+  const block = items.find((it) => it.kind === 'superset' && it.exerciseIds.includes(exerciseId));
+  return block ? ungroup(items, block.key) : items;
 }
 
 /** Split a superset into regular exercises, in the same place and order. */

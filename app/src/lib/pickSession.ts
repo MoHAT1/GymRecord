@@ -1,12 +1,14 @@
-// Hands exercises from the Exercise picker back to the Routine editor.
-// The editor stays mounted under the picker (it's a stack), so its unsaved draft survives;
-// only the request and the result travel through here. One picker is open at a time.
+// Hands exercises from the Exercise picker back to the screen that opened it: the Routine editor,
+// or the Workout screen. That screen stays mounted under the picker (it's a stack), so its state
+// survives; only the request and the result travel through here. One picker is open at a time.
 // Design: features/routines/02_design.md, "Exercise picker" and "Notes for build".
 
 export type PickMode = 'exercises' | 'superset' | 'addToSuperset';
 
 export type PickRequest = {
   mode: PickMode;
+  /** Who asked: the routine editor (default) or a workout ("Add to workout"). */
+  purpose?: 'routine' | 'workout';
   /** For addToSuperset: the superset's card key. */
   supersetKey?: string;
   /** Regular exercises already in the routine. */

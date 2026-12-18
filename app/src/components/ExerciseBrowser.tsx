@@ -19,6 +19,7 @@ import { EmptyState } from './EmptyState';
 import { ExerciseImage } from './ExerciseImage';
 import { MuscleGroupTile } from './MuscleGroupTile';
 import { SearchField } from './SearchField';
+import { SelectionCircle } from './SelectionCircle';
 
 export type PickProps = {
   /** Picked exercise ids, in picking order. */
@@ -165,45 +166,7 @@ export function ExerciseBrowser({
   );
 }
 
-/** Empty ring, or filled with the pick number (1, 2, 3…) once picked. */
-function SelectionCircle({ number }: { number: number }) {
-  const { t } = useTranslation();
-  const { colors } = useSettings();
-  const picked = number > 0;
-  return (
-    <View
-      accessibilityLabel={picked ? t('picker.pickNumber', { number }) : t('picker.notSelected')}
-      style={styles.circleArea}>
-      <View
-        style={[
-          styles.circle,
-          picked
-            ? { backgroundColor: colors.primary, borderColor: colors.primary }
-            : { borderColor: colors.border },
-        ]}>
-        {picked ? (
-          <AppText variant="label" style={[styles.circleNumber, { color: colors.onPrimary }]}>
-            {String(number)}
-          </AppText>
-        ) : null}
-      </View>
-    </View>
-  );
-}
-
-const CIRCLE = 28;
-
 const styles = StyleSheet.create({
-  circleArea: { width: 32, alignItems: 'center', justifyContent: 'center' },
-  circle: {
-    width: CIRCLE,
-    height: CIRCLE,
-    borderRadius: CIRCLE / 2,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  circleNumber: { fontWeight: '700' },
   blocked: { opacity: 0.45 },
   footer: { marginTop: spacing.lg },
   header: { gap: spacing.md, paddingBottom: spacing.sm },
