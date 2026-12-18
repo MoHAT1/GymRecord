@@ -236,46 +236,42 @@ export type GroupCandidate = {
   exerciseId: number;
   exercise?: Exercise;
   status: 'selectable' | 'hasSets' | 'inSuperset';
+  /** Selectable and already has sets (a past workout): its sets pair into rounds. */
+  withSets?: boolean;
 };
 
-export function MakeSupersetSheet({
-  visible,
-  candidates,
-  onMake,
-  onClose,
-}: {
-  visible: boolean;
+type MakeSupersetProps = {
   candidates: GroupCandidate[];
   onMake: (exerciseIds: number[]) => void;
   onClose: () => void;
-}) {
+  /** The line under the title; the workout's own by default. */
+  hint?: string;
+  /** Shown once a picked exercise already has sets. */
+  pairNote?: string;
+};
+
+export function MakeSupersetSheet({ visible, ...props }: MakeSupersetProps & { visible: boolean }) {
   return (
-    <BottomSheet visible={visible} onClose={onClose}>
-      {visible ? <MakeSupersetContent candidates={candidates} onMake={onMake} onClose={onClose} /> : null}
+    <BottomSheet visible={visible} onClose={props.onClose}>
+      {visible ? <MakeSupersetContent {...props} /> : null}
     </BottomSheet>
   );
 }
 
-function MakeSupersetContent({
-  candidates,
-  onMake,
-  onClose,
-}: {
-  candidates: GroupCandidate[];
-  onMake: (exerciseIds: number[]) => void;
-  onClose: () => void;
-}) {
+function MakeSupersetContent({ candidates, onMake, onClose, hint, pairNote }: MakeSupersetProps) {
   const { t } = useTranslation();
   const { colors } = useSettings();
   const { height } = useWindowDimensions();
   const [picked, setPicked] = useState<number[]>([]);
   const [tried, setTried] = useState(false);
   const enough = picked.length >= 2;
+  const pairing = pairNote && candidates.some((c) => c.withSets && picked.includes(c.exerciseId));
 
   return (
     <>
       <AppText variant="sectionTitle">{t('workout.makeSuperset')}</AppText>
-      <AppText muted>{t('workout.makeSupersetHint')}</AppText>
+      <AppText muted>{hint ?? t('workout.makeSupersetHint')}</AppText>
+      {pairing ? <AppText variant="label" muted>{pairNote}</AppText> : null}
       <ScrollView style={{ maxHeight: height * 0.45 }}>
         {candidates.map((c) => {
           const number = picked.indexOf(c.exerciseId) + 1;

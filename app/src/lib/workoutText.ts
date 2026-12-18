@@ -2,6 +2,7 @@
 // Western digits always (product principle); the words come from the translation files.
 import type { TFunction } from 'i18next';
 
+import { durationParts, sameDay, type Month } from './history';
 import type { WeightUnit } from './units';
 import { clockText, dateLabel, lastGroups, shownWeight, type SetRecord } from './workout';
 
@@ -70,4 +71,45 @@ export function timeText(t: Translate, date: Date, use24Hour: boolean): string {
 /** "Yesterday, 18:00": when a past-date workout started. */
 export function whenText(t: Translate, date: Date, now: Date, use24Hour: boolean): string {
   return t('dates.dayAndTime', { day: dayText(t, date, now), time: timeText(t, date, use24Hour) });
+}
+
+// ---- History (features/workout-history) ----
+
+/** "December 2026". */
+export function monthText(t: Translate, m: Month): string {
+  return t('dates.monthYear', { month: t(`dates.months.${m.month}`), year: m.year });
+}
+
+/** "Fri 18 Dec", with the year when it isn't this year's. */
+export function shortDateText(t: Translate, date: Date, now: Date): string {
+  return fullDate(t, date, date.getFullYear() !== now.getFullYear());
+}
+
+/** "Fri 18 Dec 2026". */
+export function longDateText(t: Translate, date: Date): string {
+  return fullDate(t, date, true);
+}
+
+/** "58 min", "1 h 12 min" or "2 h". */
+export function durationText(t: Translate, start: Date, end: Date): string {
+  const { hours, minutes } = durationParts(start, end);
+  if (hours === 0) return t('workout.minutes', { count: minutes });
+  if (minutes === 0) return t('history.hours', { count: hours });
+  return t('history.hoursMinutes', {
+    hours: t('history.hours', { count: hours }),
+    minutes: t('workout.minutes', { count: minutes }),
+  });
+}
+
+/** "18:05 – 19:17", or "23:30 – Sat 19 Dec 00:40" when it ends on a later day. */
+export function timeRangeText(t: Translate, start: Date, end: Date, use24Hour: boolean, now: Date): string {
+  const endText = sameDay(start, end)
+    ? timeText(t, end, use24Hour)
+    : t('history.dateAndTime', { date: shortDateText(t, end, now), time: timeText(t, end, use24Hour) });
+  return t('history.timeRange', { start: timeText(t, start, use24Hour), end: endText });
+}
+
+/** "3 exercises · 7 sets". */
+export function countsText(t: Translate, exercises: number, sets: number): string {
+  return `${t('routines.exerciseCount', { count: exercises })} · ${t('workout.setCount', { count: sets })}`;
 }

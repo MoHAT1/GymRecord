@@ -1,7 +1,8 @@
 // Reads and writes workouts, their exercises and their sets. Every change is written straight
 // away: nothing waits for Finish. Screens never touch SQL; they go through here.
 // Spec and design: features/workout-logging/01_spec.md and 02_design.md.
-import { fromRows, toRows, type RoutineItem } from '@/lib/routines';
+import { timesValid, validateTimes, type WorkoutDraft, type WorkoutSummary } from '@/lib/history';
+import { exerciseIdsOf, fromRows, toRows, type RoutineItem } from '@/lib/routines';
 import type { Weight, WeightUnit } from '@/lib/units';
 import { toLocalIso, type Entry, type SetRecord, type WorkoutDetail } from '@/lib/workout';
 
@@ -155,8 +156,8 @@ export async function startWorkout(
 
 export async function getWorkout(id: number): Promise<WorkoutDetail | null> {
   const db = await getDb();
-  const workout = await db.getFirstAsync<WorkoutRow>(
-    'SELECT id, title, started_at, logged_later FROM workout WHERE id = ?',
+  const workout = await db.getFirstAsync<WorkoutRow & { ended_at: string | null }>(
+    'SELECT id, title, started_at, ended_at, logged_later FROM workout WHERE id = ?',
     id,
   );
   if (!workout) return null;
@@ -175,6 +176,7 @@ export async function getWorkout(id: number): Promise<WorkoutDetail | null> {
     id: workout.id,
     title: workout.title,
     startedAt: workout.started_at,
+    endedAt: workout.ended_at,
     loggedLater: workout.logged_later === 1,
     entries: entries.map(toEntry),
     sets: sets.map(toSet),
@@ -370,6 +372,146 @@ export async function lastSets(
   }
   for (const list of out.values()) list.sort((a, b) => a.position - b.position);
   return out;
+}
+
+// ---- History (features/workout-history) ----
+
+/**
+ * Every finished workout with its counts, newest start first. The History tab groups them by
+ * month in the phone's time zone (`src/lib/history.ts`). A workout in progress isn't listed.
+ */
+export async function listFinishedWorkouts(): Promise<WorkoutSummary[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{
+    id: number;
+    title: string;
+    started_at: string;
+    ended_at: string;
+    exercise_count: number;
+    set_count: number;
+  }>(
+    `SELECT w.id, w.title, w.started_at, w.ended_at,
+       (SELECT COUNT(*) FROM workout_exercise e WHERE e.workout_id = w.id) AS exercise_count,
+       (SELECT COUNT(*) FROM workout_set s
+          JOIN workout_exercise e ON e.id = s.workout_exercise_id
+         WHERE e.workout_id = w.id) AS set_count
+     FROM workout w WHERE w.ended_at IS NOT NULL`,
+  );
+  return rows
+    .map((r) => ({
+      id: r.id,
+      title: r.title,
+      startedAt: r.started_at,
+      endedAt: r.ended_at,
+      exerciseCount: r.exercise_count,
+      setCount: r.set_count,
+    }))
+    .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt) || b.id - a.id);
+}
+
+/** A past workout's start or end in the future, or an end not after its start (spec). */
+export class InvalidTimesError extends Error {
+  constructor() {
+    super('A past workout must end after it starts, and neither can be in the future');
+  }
+}
+
+/**
+ * Saves an edited past workout in one go, or nothing if any of it fails (spec): its times, its
+ * exercises (added, removed, order, supersets) and its sets (added, edited, deleted, numbers).
+ * The title and the routine are never touched. Pass `finalDraft(...)`: exercises with no sets
+ * have already been dropped; with none left, delete the workout instead (NoSetsError).
+ */
+export async function saveWorkoutEdit(id: number, draft: WorkoutDraft, now = new Date()): Promise<void> {
+  if (!timesValid(validateTimes(draft.startedAt, draft.endedAt, now))) throw new InvalidTimesError();
+  if (draft.sets.length === 0) throw new NoSetsError();
+  const db = await getDb();
+  await db.withExclusiveTransactionAsync(async (tx) => {
+    const updated = await tx.runAsync(
+      'UPDATE workout SET started_at = ?, ended_at = ? WHERE id = ? AND ended_at IS NOT NULL',
+      toLocalIso(draft.startedAt),
+      toLocalIso(draft.endedAt),
+      id,
+    );
+    if (updated.changes === 0) throw new Error('Workout not found');
+
+    // Sets deleted in the edit, and exercises taken out (with their sets).
+    const keepExercises = new Set(exerciseIdsOf(draft.items));
+    const keepSets = new Set(draft.sets.filter((s) => s.ref > 0).map((s) => s.ref));
+    const savedSets = await tx.getAllAsync<{ id: number }>(
+      `SELECT s.id FROM workout_set s JOIN workout_exercise e ON e.id = s.workout_exercise_id
+       WHERE e.workout_id = ?`,
+      id,
+    );
+    for (const s of savedSets) {
+      if (!keepSets.has(s.id)) await tx.runAsync('DELETE FROM workout_set WHERE id = ?', s.id);
+    }
+    const savedEntries = await tx.getAllAsync<{ id: number; exercise_id: number }>(
+      'SELECT id, exercise_id FROM workout_exercise WHERE workout_id = ?',
+      id,
+    );
+    for (const e of savedEntries) {
+      if (keepExercises.has(e.exercise_id)) continue;
+      await tx.runAsync('DELETE FROM workout_set WHERE workout_exercise_id = ?', e.id);
+      await tx.runAsync('DELETE FROM workout_exercise WHERE id = ?', e.id);
+    }
+
+    // Order and supersets, then every set where it now belongs.
+    await writeLayout(tx, id, draft.items);
+    const entries = await tx.getAllAsync<{ id: number; exercise_id: number }>(
+      'SELECT id, exercise_id FROM workout_exercise WHERE workout_id = ?',
+      id,
+    );
+    const entryOf = new Map(entries.map((e) => [e.exercise_id, e.id]));
+    const completedAt = toLocalIso(draft.endedAt);
+    for (const s of draft.sets) {
+      const entryId = entryOf.get(s.exerciseId);
+      if (entryId === undefined) throw new Error('Set for an exercise not in the workout');
+      if (s.ref > 0) {
+        await tx.runAsync(
+          `UPDATE workout_set SET workout_exercise_id = ?, position = ?, weight_value = ?, weight_unit = ?,
+             reps = ? WHERE id = ?`,
+          entryId,
+          s.position,
+          s.weight?.value ?? null,
+          s.weight?.unit ?? null,
+          s.reps,
+          s.ref,
+        );
+      } else {
+        await tx.runAsync(
+          `INSERT INTO workout_set
+             (workout_exercise_id, position, weight_value, weight_unit, reps, completed_at)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+          entryId,
+          s.position,
+          s.weight?.value ?? null,
+          s.weight?.unit ?? null,
+          s.reps,
+          completedAt,
+        );
+      }
+    }
+  });
+}
+
+/** Deletes a finished workout with its exercises and sets, and nothing else. */
+export async function deleteWorkout(id: number): Promise<void> {
+  const db = await getDb();
+  await db.withExclusiveTransactionAsync(async (tx) => {
+    const finished = await tx.getFirstAsync<{ id: number }>(
+      'SELECT id FROM workout WHERE id = ? AND ended_at IS NOT NULL',
+      id,
+    );
+    if (!finished) return;
+    await tx.runAsync(
+      `DELETE FROM workout_set WHERE workout_exercise_id IN
+         (SELECT id FROM workout_exercise WHERE workout_id = ?)`,
+      id,
+    );
+    await tx.runAsync('DELETE FROM workout_exercise WHERE workout_id = ?', id);
+    await tx.runAsync('DELETE FROM workout WHERE id = ?', id);
+  });
 }
 
 /** How many workouts have logged an exercise (its delete sheet says they keep it). */

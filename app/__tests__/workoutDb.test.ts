@@ -23,46 +23,7 @@ import {
 import { addSingles, addSuperset, groupInPlace, type RoutineItem } from '@/lib/routines';
 import { buildBlocks, layoutOf, prefill, roundsOf, setsOf, shownWeight, toLocalIso } from '@/lib/workout';
 
-jest.mock('expo-sqlite', () => {
-  type MockStatement = {
-    run: (...p: unknown[]) => { lastInsertRowid: number | bigint; changes: number | bigint };
-    all: (...p: unknown[]) => unknown[];
-    get: (...p: unknown[]) => unknown;
-  };
-  type MockSync = { exec: (sql: string) => void; prepare: (sql: string) => MockStatement };
-  const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (path: string) => MockSync };
-  const db = new DatabaseSync(':memory:');
-  const api = {
-    execAsync: async (sql: string) => db.exec(sql),
-    runAsync: async (sql: string, ...params: unknown[]) => {
-      const r = db.prepare(sql).run(...params);
-      return { lastInsertRowId: Number(r.lastInsertRowid), changes: Number(r.changes) };
-    },
-    getAllAsync: async (sql: string, ...params: unknown[]) => db.prepare(sql).all(...params),
-    getFirstAsync: async (sql: string, ...params: unknown[]) => db.prepare(sql).get(...params) ?? null,
-    withTransactionAsync: async (fn: () => Promise<void>) => {
-      db.exec('BEGIN');
-      try {
-        await fn();
-        db.exec('COMMIT');
-      } catch (e) {
-        db.exec('ROLLBACK');
-        throw e;
-      }
-    },
-    withExclusiveTransactionAsync: async (fn: (tx: unknown) => Promise<void>) => {
-      db.exec('BEGIN EXCLUSIVE');
-      try {
-        await fn(api);
-        db.exec('COMMIT');
-      } catch (e) {
-        db.exec('ROLLBACK');
-        throw e;
-      }
-    },
-  };
-  return { openDatabaseAsync: async () => api };
-});
+jest.mock('expo-sqlite', () => require('../testing/nodeSqliteMock').expoSqliteMock());
 
 // Built-in exercises, by key.
 let ids: Record<string, number> = {};

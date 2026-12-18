@@ -25,6 +25,8 @@ export type PickProps = {
   /** Picked exercise ids, in picking order. */
   picked: number[];
   statusOf: (exerciseId: number) => PickStatus;
+  /** The badge on a regular exercise already in the list ("In routine" by default). */
+  inListLabel?: string;
 };
 
 export function ExerciseBrowser({
@@ -145,7 +147,7 @@ export function ExerciseBrowser({
               {item.isCompound && filter !== 'compound' ? (
                 <Badge label={t('muscles.compound')} />
               ) : null}
-              {status === 'inRoutine' ? <Badge label={t('picker.inRoutine')} /> : null}
+              {status === 'inRoutine' ? <Badge label={pick?.inListLabel ?? t('picker.inRoutine')} /> : null}
             </View>
             {!pick ? (
               <MaterialCommunityIcons

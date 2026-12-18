@@ -24,6 +24,8 @@ export type WorkoutDetail = {
   id: number;
   title: string;
   startedAt: string;
+  /** null while the workout is in progress. */
+  endedAt: string | null;
   /** Entered afterwards for an earlier date: no timer. */
   loggedLater: boolean;
   entries: Entry[];
