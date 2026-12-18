@@ -1,7 +1,7 @@
 ---
 title: Body metrics
 description: Log weight, height, body fat % and lean muscle mass on the Body tab, and see each over time
-status: verify
+status: done
 ---
 # Body metrics - feature record
 
