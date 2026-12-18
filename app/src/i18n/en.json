@@ -349,7 +349,9 @@
     "dayAndTime": "{{day}}, {{time}}",
     "timeWithPeriod": "{{time}} {{period}}",
     "am": "AM",
-    "pm": "PM"
+    "pm": "PM",
+    "dayMonthShort": "{{day}} {{month}}",
+    "dayMonthYearShort": "{{day}} {{month}} {{year}}"
   },
   "picker": {
     "exercisesTitle": "Add exercises",
@@ -414,5 +416,69 @@
     "crunch": { "name": "Crunch", "target": "upper abs" },
     "hanging_leg_raise": { "name": "Hanging leg raise", "target": "lower abs" },
     "cable_crunch": { "name": "Cable crunch", "target": "abs" }
+  },
+  "progress": {
+    "emptyTitle": "No progress yet",
+    "emptyMessage": "Finish a workout and your progress shows here.",
+    "loadFailed": "Couldn't load your progress",
+    "exerciseLoadFailed": "Couldn't load this exercise",
+    "thisWeek": "THIS WEEK · {{range}}",
+    "weekOf": "WEEK OF {{range}}",
+    "daysInMonth": "{{start}}–{{end}} {{month}}",
+    "daySpan": "{{start}} – {{end}}",
+    "workouts": "Workouts",
+    "volume": "Volume",
+    "changeWorkouts": "{{arrow}} {{amount}} vs last week",
+    "changeWorkoutsBefore": "{{arrow}} {{amount}} vs the week before",
+    "changeVolume": "{{arrow}} {{amount}} {{unit}}",
+    "sameAsLast": "Same as last week",
+    "sameAsBefore": "Same as the week before",
+    "workoutCount_one": "{{count}} workout",
+    "workoutCount_other": "{{count}} workouts",
+    "weekBar": "Week of {{date}}: {{workouts}}, {{volume}}",
+    "weeklyChart": "Volume, last 8 weeks",
+    "searchPlaceholder": "Search exercises",
+    "exercisesHeading": "EXERCISES · {{count}}",
+    "noMatch": "No exercises match “{{query}}”",
+    "best": "Best: {{set}}",
+    "metricSwitch": "What the chart shows",
+    "rangeSwitch": "How far back",
+    "metrics": {
+      "heaviest": "Heaviest weight",
+      "volume": "Volume",
+      "mostReps": "Most reps",
+      "totalReps": "Total reps"
+    },
+    "ranges": {
+      "1M": "1M",
+      "3M": "3M",
+      "6M": "6M",
+      "1Y": "1Y",
+      "All": "All"
+    },
+    "emptyRange": {
+      "1M": "No {{name}} workouts in the last month",
+      "3M": "No {{name}} workouts in the last 3 months",
+      "6M": "No {{name}} workouts in the last 6 months",
+      "1Y": "No {{name}} workouts in the last year",
+      "All": "No {{name}} workouts yet"
+    },
+    "showAll": "Show all",
+    "openWorkout": "Open workout",
+    "withDetail": "{{value}} · {{detail}}",
+    "valueUnit": "{{value}} {{unit}}",
+    "reps": "reps",
+    "pointA11y": "{{date}}: {{value}}",
+    "chartA11y": "{{metric}} chart. Picked: {{point}}",
+    "recordsHeading": "PERSONAL RECORDS",
+    "records": {
+      "heaviest": "Heaviest weight",
+      "oneRepMax": "Est. 1RM",
+      "mostReps": "Most reps",
+      "mostVolume": "Most volume",
+      "mostTotalReps": "Most total reps"
+    },
+    "recordA11y": "{{label}}: {{value}}, {{date}}. Opens the workout.",
+    "volumeLine": "Volume: {{value}} {{unit}}"
   }
 }

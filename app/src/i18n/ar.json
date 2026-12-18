@@ -377,7 +377,9 @@
     "dayAndTime": "{{day}}، {{time}}",
     "timeWithPeriod": "{{time}} {{period}}",
     "am": "ص",
-    "pm": "م"
+    "pm": "م",
+    "dayMonthShort": "{{day}} {{month}}",
+    "dayMonthYearShort": "{{day}} {{month}} {{year}}"
   },
   "picker": {
     "exercisesTitle": "إضافة تمارين",
@@ -446,5 +448,73 @@
     "crunch": { "name": "الطحن", "target": "أعلى البطن" },
     "hanging_leg_raise": { "name": "رفع الأرجل معلقًا", "target": "أسفل البطن" },
     "cable_crunch": { "name": "الطحن بالكابل", "target": "البطن" }
+  },
+  "progress": {
+    "emptyTitle": "لا تقدّم بعد",
+    "emptyMessage": "أنهِ جلسة تمرين وسيظهر تقدّمك هنا.",
+    "loadFailed": "تعذّر تحميل تقدّمك",
+    "exerciseLoadFailed": "تعذّر تحميل هذا التمرين",
+    "thisWeek": "هذا الأسبوع · {{range}}",
+    "weekOf": "أسبوع {{range}}",
+    "daysInMonth": "{{start}}–{{end}} {{month}}",
+    "daySpan": "{{start}} – {{end}}",
+    "workouts": "الجلسات",
+    "volume": "الحجم",
+    "changeWorkouts": "{{arrow}} {{amount}} عن الأسبوع الماضي",
+    "changeWorkoutsBefore": "{{arrow}} {{amount}} عن الأسبوع الذي قبله",
+    "changeVolume": "{{arrow}} {{amount}} {{unit}}",
+    "sameAsLast": "مثل الأسبوع الماضي",
+    "sameAsBefore": "مثل الأسبوع الذي قبله",
+    "workoutCount_zero": "لا جلسات",
+    "workoutCount_one": "جلسة واحدة",
+    "workoutCount_two": "جلستان",
+    "workoutCount_few": "{{count}} جلسات",
+    "workoutCount_many": "{{count}} جلسة",
+    "workoutCount_other": "{{count}} جلسة",
+    "weekBar": "أسبوع {{date}}: {{workouts}}، {{volume}}",
+    "weeklyChart": "الحجم، آخر 8 أسابيع",
+    "searchPlaceholder": "ابحث عن تمرين",
+    "exercisesHeading": "التمارين · {{count}}",
+    "noMatch": "لا تمارين تطابق “{{query}}”",
+    "best": "الأفضل: {{set}}",
+    "metricSwitch": "ما يعرضه الرسم",
+    "rangeSwitch": "المدة",
+    "metrics": {
+      "heaviest": "أثقل وزن",
+      "volume": "الحجم",
+      "mostReps": "أكثر تكرارات",
+      "totalReps": "مجموع التكرارات"
+    },
+    "ranges": {
+      "1M": "شهر",
+      "3M": "3 أشهر",
+      "6M": "6 أشهر",
+      "1Y": "سنة",
+      "All": "الكل"
+    },
+    "emptyRange": {
+      "1M": "لا جلسات {{name}} في الشهر الماضي",
+      "3M": "لا جلسات {{name}} في آخر 3 أشهر",
+      "6M": "لا جلسات {{name}} في آخر 6 أشهر",
+      "1Y": "لا جلسات {{name}} في السنة الماضية",
+      "All": "لا جلسات {{name}} بعد"
+    },
+    "showAll": "عرض الكل",
+    "openWorkout": "فتح الجلسة",
+    "withDetail": "{{value}} · {{detail}}",
+    "valueUnit": "{{value}} {{unit}}",
+    "reps": "تكرارات",
+    "pointA11y": "{{date}}: {{value}}",
+    "chartA11y": "رسم {{metric}}. المحدد: {{point}}",
+    "recordsHeading": "الأرقام القياسية",
+    "records": {
+      "heaviest": "أثقل وزن",
+      "oneRepMax": "تقدير 1RM",
+      "mostReps": "أكثر تكرارات",
+      "mostVolume": "أكبر حجم",
+      "mostTotalReps": "أكثر مجموع تكرارات"
+    },
+    "recordA11y": "{{label}}: {{value}}، {{date}}. يفتح الجلسة.",
+    "volumeLine": "الحجم: {{value}} {{unit}}"
   }
 }

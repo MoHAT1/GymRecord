@@ -2,6 +2,7 @@
 // away: nothing waits for Finish. Screens never touch SQL; they go through here.
 // Spec and design: features/workout-logging/01_spec.md and 02_design.md.
 import { timesValid, validateTimes, type WorkoutDraft, type WorkoutSummary } from '@/lib/history';
+import type { ProgressSet } from '@/lib/progress';
 import { exerciseIdsOf, fromRows, toRows, type RoutineItem } from '@/lib/routines';
 import type { Weight, WeightUnit } from '@/lib/units';
 import { toLocalIso, type Entry, type SetRecord, type WorkoutDetail } from '@/lib/workout';
@@ -407,6 +408,44 @@ export async function listFinishedWorkouts(): Promise<WorkoutSummary[]> {
       setCount: r.set_count,
     }))
     .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt) || b.id - a.id);
+}
+
+// ---- Progress (features/progress-charts) ----
+
+/**
+ * Every set of every finished workout (or only one exercise's), with its workout's id and start.
+ * Progress works out its weeks, charts and records from these (`src/lib/progress.ts`); nothing
+ * is stored, so edits and deletes in History show straight away.
+ */
+export async function listProgressSets(exerciseId?: number): Promise<ProgressSet[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{
+    workout_id: number;
+    started_at: string;
+    exercise_id: number;
+    position: number;
+    weight_value: number | null;
+    weight_unit: string | null;
+    reps: number;
+  }>(
+    `SELECT w.id AS workout_id, w.started_at, e.exercise_id, s.position, s.weight_value, s.weight_unit, s.reps
+       FROM workout_set s
+       JOIN workout_exercise e ON e.id = s.workout_exercise_id
+       JOIN workout w ON w.id = e.workout_id
+     WHERE w.ended_at IS NOT NULL${exerciseId === undefined ? '' : ' AND e.exercise_id = ?'}`,
+    ...(exerciseId === undefined ? [] : [exerciseId]),
+  );
+  return rows.map((r) => ({
+    workoutId: r.workout_id,
+    startedAt: r.started_at,
+    exerciseId: r.exercise_id,
+    position: r.position,
+    weight:
+      r.weight_value === null || (r.weight_unit !== 'kg' && r.weight_unit !== 'lb')
+        ? null
+        : { value: r.weight_value, unit: r.weight_unit as WeightUnit },
+    reps: r.reps,
+  }));
 }
 
 /** A past workout's start or end in the future, or an end not after its start (spec). */

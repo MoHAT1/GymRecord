@@ -113,3 +113,31 @@ export function timeRangeText(t: Translate, start: Date, end: Date, use24Hour: b
 export function countsText(t: Translate, exercises: number, sets: number): string {
   return `${t('routines.exerciseCount', { count: exercises })} · ${t('workout.setCount', { count: sets })}`;
 }
+
+// ---- Progress (features/progress-charts) ----
+
+/** "13 Dec": a week's bar label and a week's first day. */
+export function dayMonthText(t: Translate, date: Date): string {
+  return t('dates.dayMonthShort', { day: date.getDate(), month: t(`dates.monthsShort.${date.getMonth()}`) });
+}
+
+/** "17 Dec 2026": a record's date. */
+export function dayMonthYearText(t: Translate, date: Date): string {
+  return t('dates.dayMonthYearShort', {
+    day: date.getDate(),
+    month: t(`dates.monthsShort.${date.getMonth()}`),
+    year: date.getFullYear(),
+  });
+}
+
+/** A week, Sunday to Saturday: "13–19 Dec", or "29 Nov – 5 Dec" across two months. */
+export function weekRangeText(t: Translate, start: Date, end: Date): string {
+  if (start.getMonth() === end.getMonth()) {
+    return t('progress.daysInMonth', {
+      start: start.getDate(),
+      end: end.getDate(),
+      month: t(`dates.monthsShort.${end.getMonth()}`),
+    });
+  }
+  return t('progress.daySpan', { start: dayMonthText(t, start), end: dayMonthText(t, end) });
+}

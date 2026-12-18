@@ -16,9 +16,9 @@ Every weight and length is stored **exactly as typed, with its unit** (value + u
 | exercise | id, builtin_key (unique; built-in only), name (custom only, as typed), muscle_group (one of 12, below), is_compound, target (custom only, optional), logs_weight (false = reps only), photo_path (optional, relative to the app's documents folder), is_custom, is_hidden (a deleted custom exercise that had been logged; migration 4) | `exercise-library`, `workout-logging` | built (migrations 2, 4) |
 | routine | id, title (trimmed, up to 60 characters), created_at, updated_at (ISO 8601 UTC text) | `routines` | built (migration 3) |
 | routine_exercise | id, routine_id, exercise_id, position (0, 1, 2… in routine order), superset_group (empty = regular exercise; rows of one routine sharing a number, 1, 2…, form one superset of at least 2) | `routines` | built (migration 3) |
-| workout | id, routine_id (cleared if the routine is deleted), title (copied from the routine), started_at, ended_at (empty while in progress; at most one such row, enforced by a unique index), logged_later (1 = entered afterwards for an earlier date: no timer) | `workout-logging`, `workout-history` | built (migration 4) |
-| workout_exercise | id, workout_id, exercise_id, position (0, 1, 2…), superset_group (copied from the routine at start; can change during the workout and when a past workout is edited; same numbering as routine_exercise) | `workout-logging`, `workout-history` | built (migration 4) |
-| workout_set | id, workout_exercise_id, position (set number 1, 2, 3…; in a superset, the round number, shared by the round's sets), weight_value (empty for reps-only), weight_unit (`kg`/`lb`, as chosen when typed), reps (1 to 999), completed_at | `workout-logging`, `workout-history` | built (migration 4) |
+| workout | id, routine_id (cleared if the routine is deleted), title (copied from the routine), started_at, ended_at (empty while in progress; at most one such row, enforced by a unique index), logged_later (1 = entered afterwards for an earlier date: no timer) | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
+| workout_exercise | id, workout_id, exercise_id, position (0, 1, 2…), superset_group (copied from the routine at start; can change during the workout and when a past workout is edited; same numbering as routine_exercise) | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
+| workout_set | id, workout_exercise_id, position (set number 1, 2, 3…; in a superset, the round number, shared by the round's sets), weight_value (empty for reps-only), weight_unit (`kg`/`lb`, as chosen when typed), reps (1 to 999), completed_at | `workout-logging`, `workout-history`, `progress-charts` (reads) | built (migration 4) |
 | body_metric | id, measured_at, type, value, unit | `body-metrics` | planned |
 
 body_metric `type` is one of: `weight` (unit `kg`/`lb`), `height` (unit `cm`/`ft_in`), `body_fat` (unit `%`), `lean_muscle_mass` (unit `kg`/`lb`). Height usually changes rarely; the latest value is used.
@@ -43,9 +43,11 @@ Deleting a finished workout (`deleteWorkout`) deletes its `workout_exercise` and
 
 Exercise photos are JPEG files in `photos/` under the app's documents folder (square, at most 1600 × 1600), not database rows: `data-export` must include them.
 
-Computed, not stored:
-- Personal records and best sets: from workout_set.
-- Training volume (weight × reps summed): from workout_set, converted to one unit first.
+Computed, not stored (`progress-charts`, no new tables or fields). Progress reads every set of every finished workout with its workout's start (`listProgressSets`) and works the rest out each time a screen comes into view, so History's edits and deletes show straight away. The rules are in `app/src/lib/progress.ts`:
+- Each weight is converted to the unit chosen in Settings before comparing or adding; the saved value and unit never change. Reps-only sets never count toward weight, 1RM or volume.
+- **Training volume** (weight × reps summed): per workout (shown on the workout detail) and per week (weeks start on Sunday; a workout counts in the week its start day falls in).
+- **Best set**: the highest weight, and with a tie the most reps at it; reps-only exercises, the most reps in a set.
+- **Personal records**, all time: heaviest weight, best estimated 1RM (Epley: weight × (1 + reps ÷ 30); one rep is the weight), most reps in a set, most volume in a workout; reps-only: most reps in a set, most total reps in a workout. With a tie, the earlier workout keeps the record.
 
 Export (`data-export`) writes every table to one JSON file with a format version, so an export can be imported back.
 

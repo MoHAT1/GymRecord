@@ -5,5 +5,5 @@ import { WorkoutEditor } from '@/components/WorkoutEditor';
 
 export default function EditWorkoutScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <WorkoutEditor id={Number(id)} />;
+  return <WorkoutEditor id={Number(id)} stack="history" />;
 }

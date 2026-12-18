@@ -44,8 +44,9 @@ System font (Roboto on Android, SF Pro on iOS).
 - **Number stepper**: big number with − / + buttons; tap the number to type.
 - **Set row**: set number, weight, reps, done check.
 - **List row**: title, subtitle, chevron.
-- **Stat tile**: label, big number, unit, change since last time.
-- **Line chart**: primary line on surface card; one series per chart.
+- **Stat tile**: label, big number, unit, change since last time. The change is `success` when up and `text-muted` when down (never `danger`: a lighter week isn't a mistake). A tile can end with a date and a chevron instead, which makes it tappable (personal records, number in `success`). On a surface card it sits on `surface-raised`. (Extended with `progress-charts`.)
+- **Line chart**: primary line on surface card; one series per chart. A value axis on the start side with its unit on top, 3 to 5 round numbers and faint `border` grid lines; a time axis along the bottom. Points are 8-wide dots; the picked one gets a 16-wide `primary` ring on `background`. A single point is a dot with no line. In Arabic, time runs right to left (newest on the left) and the value axis is on the right. Tap picks the nearest point by date, a horizontal drag moves the pick, and TalkBack swipes through the points. Drawn with `react-native-svg`. (Extended with `progress-charts`.)
+- **Bar chart**: one series of vertical bars on a surface card, with a label under each in Label style (every other one when they don't fit). The picked bar is `primary`, the others `primary` at 45%, and an empty bar is a 2-high stub in `border`. Each bar's touch area is at least 48 high and as wide as its column. No value axis: the numbers go in tiles above it. Mirrors in Arabic, newest bar on the left. (Added with `progress-charts`.)
 - **Segmented control**: two or more options side by side in one rounded container (radius 12, `surface-raised` background, 48 high); the selected option is filled with `primary`, its text in `on-primary`. Mirrors in right to left. A label too long for its segment stays on one line and shrinks to fit, down to 80% of its size. (Added with `settings`.)
 - **Bottom tab bar**: Workout, History, Progress, Body, Settings.
 - **Bottom sheet**: for pickers (exercise picker, date picker) and confirmations (danger button + secondary Cancel).

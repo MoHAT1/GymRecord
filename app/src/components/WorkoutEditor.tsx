@@ -69,6 +69,7 @@ import { DelayedSpinner } from './DelayedSpinner';
 import { EmptyState } from './EmptyState';
 import { RoundRows, SetRows, Thumb } from './HistoryCards';
 import { StackScreen } from './StackScreen';
+import type { WorkoutStack } from './WorkoutDetail';
 import { EditSetSheet, MakeSupersetSheet, type EditTarget, type GroupCandidate, type SetUpdate } from './WorkoutSheets';
 
 async function loadEditor(id: number) {
@@ -92,7 +93,7 @@ function joinNames(names: string[], separator: string, last: string): string {
   return `${names.slice(0, -1).join(separator)}${last}${names[names.length - 1]}`;
 }
 
-export function WorkoutEditor({ id }: { id: number }) {
+export function WorkoutEditor({ id, stack }: { id: number; stack: WorkoutStack }) {
   const { t } = useTranslation();
   const router = useRouter();
   const load = useCallback(() => loadEditor(id), [id]);
@@ -121,18 +122,22 @@ export function WorkoutEditor({ id }: { id: number }) {
       </StackScreen>
     );
   }
-  return <Editor id={id} title={state.data.workout.title} start={state.data} exercises={state.data.exercises} />;
+  return (
+    <Editor id={id} stack={stack} title={state.data.workout.title} start={state.data} exercises={state.data.exercises} />
+  );
 }
 
 type EditorStart = NonNullable<Awaited<ReturnType<typeof loadEditor>>>;
 
 function Editor({
   id,
+  stack,
   title,
   start,
   exercises,
 }: {
   id: number;
+  stack: WorkoutStack;
   title: string;
   start: EditorStart;
   exercises: Map<number, Exercise>;
@@ -183,7 +188,8 @@ function Editor({
   }, [leaving]);
   useEffect(() => {
     if (done === 'saved') router.back();
-    if (done === 'deleted') router.dismissTo('/history');
+    // Deleted: back past the detail, to the History list or the chart it was opened from.
+    if (done === 'deleted') router.dismiss(2);
   }, [done, router]);
 
   useEffect(() => {
@@ -209,7 +215,7 @@ function Editor({
       singleIds: singles,
       groupedIds: exerciseIdsOf(draft.items).filter((x) => !singles.includes(x)),
     });
-    router.push('/history/pick');
+    router.push(stack === 'progress' ? '/progress/pick' : '/history/pick');
   };
 
   // ---- Sets ----

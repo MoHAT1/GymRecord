@@ -34,7 +34,7 @@ status: decided
 - App restart (language change): `expo-updates` `reloadAsync`.
 - Local storage: `expo-sqlite`, one database on the phone, schema in `_shared/data-model.md`.
 - Small app state (settings, theme): React context (`src/settings/SettingsProvider.tsx`).
-- Charts: `react-native-gifted-charts`.
+- Charts: drawn with `react-native-svg` (`src/components/LineChart.tsx`, `BarChart.tsx`), not a chart library (owner, 2026-12-18, replacing the planned `react-native-gifted-charts`): right-to-left time, drag to pick a point and a value axis that starts near the lowest value needed full control. The chart maths (scales, ticks, picking) is in `src/lib/progress.ts`, with unit tests.
 - Languages: `i18next` with `react-i18next`; React Native's `I18nManager` for right-to-left layout.
 - Export and import: `expo-file-system`, `expo-sharing`, `expo-document-picker`.
 - Drawings (body figures): `react-native-svg`.
@@ -47,7 +47,7 @@ status: decided
 - Tests: `jest-expo` with React Native Testing Library. Database code is tested against Node's built-in SQLite (`node:sqlite`, Node 22.5 or later), which stands in for `expo-sqlite` through `testing/nodeSqliteMock.ts` (`jest.mock('expo-sqlite', () => require('../testing/nodeSqliteMock').expoSqliteMock())`), so the real migrations and queries run.
 
 ## Conventions
-- Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router; a tab with screens on top of it is a folder with a Stack `_layout.tsx`: a group `src/app/(workout)/` for the tab at `/`, or a plain folder such as `src/app/history/` for `/history`. A screen two tabs share, like the Exercise picker, is a component with one small route file in each tab's folder, so it opens without switching tabs), `src/components/` (`figures/` for the body drawings), `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).
+- Folder layout inside `app/`: `src/app/` routes (one file per screen; Expo Router; a tab with screens on top of it is a folder with a Stack `_layout.tsx`: a group `src/app/(workout)/` for the tab at `/`, or a plain folder such as `src/app/history/` or `src/app/progress/`. A screen two tabs share, like the Exercise picker or the Workout detail and its editor (History and Progress), is a component with one small route file in each tab's folder, so it opens without switching tabs; `WorkoutStack` tells it which tab's routes to use), `src/components/` (`figures/` for the body drawings), `src/db/` (schema, migrations, queries), `src/settings/` (settings provider), `src/i18n/` (translations), `src/theme/` (color and type tokens), `src/lib/` (unit conversion, calculations), `__tests__/` (Jest tests).
 - Expo SDK 58 (React Native 0.88), created with `create-expo-app` on 2026-12-16.
 - Screens read colors from `useSettings().colors`, never hard-coded hex values.
 - All data access goes through `src/db/`; screens never write SQL.
