@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "GymR"
+    "name": "GymRecord"
   },
   "tabs": {
     "workout": "التمرين",
@@ -123,7 +123,7 @@
     "takePhoto": "التقاط صورة",
     "chooseFromGallery": "اختيار من المعرض",
     "cameraDeniedTitle": "الوصول إلى الكاميرا متوقف",
-    "cameraDenied": "يحتاج GymR إلى الوصول إلى الكاميرا لالتقاط صورة.",
+    "cameraDenied": "يحتاج GymRecord إلى الوصول إلى الكاميرا لالتقاط صورة.",
     "openSettings": "فتح الإعدادات",
     "add": "إضافة صورة",
     "change": "تغيير الصورة",

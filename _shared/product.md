@@ -1,10 +1,10 @@
 ---
 status: decided
 ---
-# Product - what GymR is and what ships first
+# Product - what GymRecord is and what ships first
 
 ## Vision
-GymR: a gym tracker for Android and iOS. Log workouts fast between sets, and see your strength and body change over time.
+GymRecord: a gym tracker for Android and iOS. Log workouts fast between sets, and see your strength and body change over time. (Named GymR until 2026-12-18, when the owner named it GymRecord; Android package `com.gymrecord.app`.)
 
 ## Who it's for
 The owner and their friends. No public store release for now; builds are shared directly (Android APK first). The app is free.
@@ -27,7 +27,7 @@ The owner and their friends. No public store release for now; builds are shared 
 | `workout-history` | list of past sessions; open one to see its sets | first |
 | `progress-charts` | weight lifted per exercise over time (heaviest weight, volume, personal records), a weekly summary, and total volume on a past workout | first |
 | `body-metrics` | log weight, height, body fat %, lean muscle mass; see each over time, bodyweight chart included (moved from `progress-charts`, owner 2026-12-18) | first |
-| `data-export` | export all data, including exercise photos, to a file, and import it back | first |
+| `data-export` | export all data, including exercise photos, to a file, and import it back | postponed (owner, 2026-12-18: not for now) |
 
 Suggested build order: `settings` → `exercise-library` → `routines` → `workout-logging` → `workout-history` → `body-metrics` → `progress-charts` → `data-export`. Each one builds on the data the one before it creates.
 

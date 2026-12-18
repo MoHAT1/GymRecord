@@ -1,4 +1,4 @@
-// The GymR body figure with muscles highlighted. Design: 02_design.md, "The GymR body figures".
+// The GymRecord body figure with muscles highlighted. Design: 02_design.md, "The GymR body figures".
 // Never mirrored in Arabic: a body looks the same either way.
 import { StyleSheet, View } from 'react-native';
 import Svg, { Ellipse, Path } from 'react-native-svg';

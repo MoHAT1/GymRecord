@@ -1,10 +1,10 @@
 ---
 status: decided
 ---
-# Tech stack - how GymR is built and run
+# Tech stack - how GymRecord is built and run
 
 ## Decision
-**React Native + Expo, in TypeScript.** One codebase for Android and iOS. It is developed on a Windows PC and tested on the owner's Android phone through the Expo Go app, with no Android Studio needed to start. Builds that can be installed (an APK for friends) come from EAS Build in the cloud. The owner can code but is new to React Native, so build notes explain React Native and Expo concepts the first time they appear.
+**React Native + Expo, in TypeScript.** One codebase for Android and iOS. It is developed on a Windows PC and tested on the owner's Android phone through the Expo Go app, with no Android Studio needed to start. Builds that can be installed (an APK for friends) are built on the PC with the Android SDK and Gradle, signed with GymRecord's own key (owner, 2026-12-18, instead of EAS Build in the cloud). The owner can code but is new to React Native, so build notes explain React Native and Expo concepts the first time they appear.
 
 ## Machines and devices
 - Development: Windows PC.
@@ -15,7 +15,7 @@ status: decided
 - Node.js LTS: https://nodejs.org
 - Git: https://git-scm.com
 - Expo Go from the Play Store on the test phone.
-- An Expo account, only when building an APK with EAS Build.
+- For the APK only: a JDK (Temurin, `JAVA_HOME` set) and the Android SDK command-line tools in `%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest` (from https://developer.android.com/studio#command-tools). Gradle downloads the rest (platform, build tools, NDK) on the first build.
 
 ## Commands
 - Init (first build only, from the workspace root): `npx create-expo-app@latest app`
@@ -24,7 +24,13 @@ status: decided
 - Test (from `app/`): `npx jest`
 - Lint (from `app/`): `npx expo lint`
 - Type check (from `app/`): `npx tsc --noEmit`
-- Android APK for friends (from `app/`): `npx eas-cli build -p android --profile preview`
+- Android APK for friends (from `app/`): `powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1`. It writes `dist/GymRecord-<version>.apk`, for 32- and 64-bit ARM phones. Raise `version` and `android.versionCode` in `app.json` before building an update.
+
+## Android APK
+- `expo prebuild` generates the native `android/` folder on every build; it is never committed.
+- Release builds are signed with GymRecord's key, kept **outside the repo** in `D:\Projects\gymrecord-signing\` (`gymrecord-release.jks` and `gymrecord-signing.properties` with its passwords). Back that folder up: an update installs over an earlier APK only when it is signed with the same key.
+- `plugins/withReleaseSigning.js` (an Expo config plugin) makes the release build use that key. `scripts/build-apk.ps1` passes the key to Gradle as `GYMRECORD_*` properties.
+- Releases go on the GitHub repo's Releases page, with the APK attached.
 
 03_build's check is: test, lint and type check all pass.
 

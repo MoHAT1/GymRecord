@@ -1,4 +1,4 @@
-// An exercise's picture: its own photo if it has one, otherwise its GymR figure.
+// An exercise's picture: its own photo if it has one, otherwise its GymRecord figure.
 // A photo file that has gone missing falls back to the figure.
 import { Image } from 'expo-image';
 import { useState } from 'react';

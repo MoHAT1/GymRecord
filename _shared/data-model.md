@@ -1,7 +1,7 @@
 ---
 status: draft
 ---
-# Data model - GymR's entities
+# Data model - GymRecord's entities
 
 Draft: tables marked *planned* are confirmed when their feature is specced. 03_build changes this file in the same commit as the code that changes the data. Everything lives in one SQLite database on the phone (`gymr.db`); migrations are in `app/src/db/database.ts`.
 

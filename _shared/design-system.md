@@ -1,12 +1,12 @@
 ---
 status: decided
 ---
-# Design system - how GymR looks
+# Design system - how GymRecord looks
 
 Every design in 02_design uses only what is listed here; a new component is added here first.
 
 ## Name and feel
-**GymR.** Dark, focused and calm: clean cards, big numbers, lots of breathing room. Reference apps for the feel (not to copy): Liftoff and Samsung Health. Default theme is **dark**; light is available in settings.
+**GymRecord.** Dark, focused and calm: clean cards, big numbers, lots of breathing room. Reference apps for the feel (not to copy): Liftoff and Samsung Health. Default theme is **dark**; light is available in settings.
 
 ## Colors
 Starting values: change them here and every screen follows.
@@ -60,7 +60,7 @@ System font (Roboto on Android, SF Pro on iOS).
 - **Text input**: same container as the search field without the icon; label above in the Label style; error text under it in `danger`, with a `danger` outline. (Added with `exercise-library`.) It can end with a unit in Label style inside the box, and have a muted hint under it; numbers open the decimal keypad. Feet and inches are two boxes side by side. (Extended with `body-metrics`.)
 - **Switch**: the platform switch, `primary` when on, in a row with a title and an optional muted explanation. (Added with `exercise-library`.)
 - **Badge**: small rounded label (radius 8, Label style). Primary outline for "Custom"; `text-muted` on `surface-raised` for the others. (Added with `exercise-library`.)
-- **Body figure**: the GymR body (front and back, drawn as vector shapes) with muscles highlighted: body `surface-raised`, lines `border`, main muscle `primary`, other muscles worked `primary` at 45%. Never mirrored in Arabic. (Added with `exercise-library`.)
+- **Body figure**: the GymRecord body (front and back, drawn as vector shapes) with muscles highlighted: body `surface-raised`, lines `border`, main muscle `primary`, other muscles worked `primary` at 45%. Never mirrored in Arabic. (Added with `exercise-library`.)
 - **Muscle group tile**: figure above a name, 80 × 96, radius 12; selected = 2 px `primary` border, `surface-raised` background, `primary` label. (Added with `exercise-library`.)
 - **Photo viewer**: full-screen black, photo fitted, pinch to zoom, ✕ or Back closes. (Added with `exercise-library`.)
 - **List row** may have a leading 56 × 56 thumbnail and trailing badges. (Extended with `exercise-library`.)

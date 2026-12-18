@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "GymR"
+    "name": "GymRecord"
   },
   "tabs": {
     "workout": "Workout",
@@ -119,7 +119,7 @@
     "takePhoto": "Take photo",
     "chooseFromGallery": "Choose from gallery",
     "cameraDeniedTitle": "Camera access is off",
-    "cameraDenied": "GymR needs access to your camera to take a photo.",
+    "cameraDenied": "GymRecord needs access to your camera to take a photo.",
     "openSettings": "Open settings",
     "add": "Add photo",
     "change": "Change photo",

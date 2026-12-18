@@ -1,6 +1,6 @@
 // Exercise photos: picked from the camera or gallery, cropped square by the phone, shrunk to at
 // most 1600 × 1600 and kept as JPEG in the app's own storage (so deleting it from the gallery
-// doesn't remove it from GymR). Design: features/exercise-library/02_design.md, Notes for build.
+// doesn't remove it from GymRecord). Design: features/exercise-library/02_design.md, Notes for build.
 import { Directory, File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';

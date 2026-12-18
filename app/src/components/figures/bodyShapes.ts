@@ -1,6 +1,6 @@
-// The GymR body figure as vector shapes, on a 100 × 200 canvas (figure centred on x = 50).
+// The GymRecord body figure as vector shapes, on a 100 × 200 canvas (figure centred on x = 50).
 // Each shape is listed for the figure's right half only (x ≥ 50) and mirrored for the left.
-// Drawn for GymR; the owner's reference picture guided which muscles and the style, nothing is copied.
+// Drawn for GymRecord; the owner's reference picture guided which muscles and the style, nothing is copied.
 import type { BodyView, MuscleGroup } from '@/lib/muscles';
 
 type Pt = readonly [number, number];

@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "GymR",
-    "slug": "gymr",
+    "name": "GymRecord",
+    "slug": "gymrecord",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "gymr",
+    "scheme": "gymrecord",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0A1628",
     "ios": {
       "icon": "./assets/expo.icon",
       "buildNumber": "1",
-      "bundleIdentifier": "com.gymr.app"
+      "bundleIdentifier": "com.gymrecord.app"
     },
     "android": {
-      "package": "com.gymr.app",
+      "package": "com.gymrecord.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "backgroundColor": "#0A1628",
@@ -40,7 +40,8 @@
         }
       ],
       "@react-native-community/datetimepicker",
-      "expo-localization"
+      "expo-localization",
+      "./plugins/withReleaseSigning"
     ],
     "extra": {
       "supportsRTL": true
