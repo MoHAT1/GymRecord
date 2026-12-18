@@ -25,8 +25,8 @@ The owner and their friends. No public store release for now; builds are shared 
 | `routines` | titled routines of exercises, with supersets; every workout starts from one | first |
 | `workout-logging` | start a workout from a routine (now or a past date), log sets (weight × reps, or reps only) and supersets, see last time's numbers, finish | first |
 | `workout-history` | list of past sessions; open one to see its sets | first |
-| `progress-charts` | bodyweight over time, and weight lifted per exercise over time (best set, volume, personal records) | first |
-| `body-metrics` | log weight, height, body fat %, lean muscle mass; see each over time | first |
+| `progress-charts` | weight lifted per exercise over time (heaviest weight, volume, personal records), a weekly summary, and total volume on a past workout | first |
+| `body-metrics` | log weight, height, body fat %, lean muscle mass; see each over time, bodyweight chart included (moved from `progress-charts`, owner 2026-12-18) | first |
 | `data-export` | export all data, including exercise photos, to a file, and import it back | first |
 
 Suggested build order: `settings` → `exercise-library` → `routines` → `workout-logging` → `workout-history` → `body-metrics` → `progress-charts` → `data-export`. Each one builds on the data the one before it creates.
