@@ -18,7 +18,7 @@ Strength is half the picture; the other half is how your body changes. Body metr
 - In:
   - **Body tab** (it shows "coming soon" today):
     - **Tiles** for Weight, Body fat, Lean muscle mass and Height. Each shows the latest value, its date, and the change since the entry before, e.g. "▼ 0.8 kg since 10 Dec", in neutral grey whether up or down (owner). Tapping a tile opens that metric's screen.
-    - **Weight goal** on the Weight tile: "Goal 78 kg · 4.4 kg to go", or "Goal reached" (owner).
+    - **Weight goal** on the Weight tile: "Goal 78 kg · 4.4 kg to lose" (or "to gain"), or "Goal reached" (owner; "to lose / to gain" from the approved design).
     - **BMI** card: weight (kg) ÷ height (m)², from the latest weight and the latest height, with 1 decimal (e.g. "BMI 24.6"). The number only, with no label such as "Overweight" (owner). Without a weight or a height, it says which one to log.
     - **Body composition** card, a pie chart (owner) of the latest weight split into fat, lean muscle mass and the rest (owner):
       - **Fat** = weight × body fat %; **lean muscle mass** as logged; **other** (bone, water, organs) = what's left.
@@ -61,7 +61,7 @@ Each one testable on a phone in under a minute.
 4. Editing an entry's value, date or time updates its tile, the chart, the pie and BMI. Deleting one asks first, then it's gone from all of them.
 5. The body composition pie for 82.4 kg, 18.5 % and 38 kg shows Fat 18.5 % (15.24 kg), Lean muscle 46.12 % (38 kg) and Other 35.38 % (29.16 kg), in yellow, red and blue. Without a lean muscle mass entry, it says to log one.
 6. BMI shows 25.4 for 82.4 kg and 180 cm, with no label (and the same with lb and ft/in chosen). Without a height, it says to log one.
-7. Setting a goal of 78 kg shows "Goal 78 kg · 4.4 kg to go" on the Weight tile and a goal line on the chart; logging 78 kg shows "Goal reached"; Remove goal takes it away.
+7. Setting a goal of 78 kg shows "Goal 78 kg · 4.4 kg to lose" on the Weight tile and a goal line on the chart; logging 78 kg shows "Goal reached"; Remove goal takes it away.
 8. With lb and ft/in chosen, 82.4 kg shows as 181.66 lb and 180 cm as 5 ft 10.87 in; an entry typed in lb is saved in lb. In Arabic, the Body tab, the Log form and the metric screens are in Arabic and right to left, with Western digits.
 
 Automated in 03_build (not a phone check):
